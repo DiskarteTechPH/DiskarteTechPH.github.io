@@ -8,7 +8,7 @@
 
   <meta name="description" content="Android Into Walkman PC Tutorial by DISKARTE TECH PH. Discover how the project was created, watch the PC setup process, and find the applications, plugins, Sony Music resources, and ADB AppControl used in the project.">
 
-  <meta name="theme-color" content="#080b09">
+  <meta name="theme-color" content="#FFFFFF">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,14 +16,14 @@
 
   <style>
     :root {
-      --bg: #080b09;
-      --panel: #101713;
-      --panel2: #0c120f;
-      --green: #a5ff78;
-      --cyan: #70e9d2;
-      --text: #edf4ed;
-      --muted: #8d9b90;
-      --line: rgba(165,255,120,.15);
+      --bg: #FFFFFF;
+      --panel: #FFFFFF;
+      --panel2: #F5F5F5;
+      --green: #FF4F00;
+      --cyan: #FF4F00;
+      --text: #111111;
+      --muted: #555555;
+      --line: #E5E5E5;
     }
 
     * {
@@ -43,19 +43,6 @@
       font-family: 'Space Grotesk', sans-serif;
       line-height: 1.75;
       overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background-image:
-        linear-gradient(rgba(165,255,120,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(165,255,120,.025) 1px, transparent 1px);
-      background-size: 45px 45px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
     }
 
     a {
@@ -118,10 +105,11 @@
       letter-spacing: -4px;
       max-width: 950px;
       margin-bottom: 28px;
+      color: var(--text);
     }
 
     h1 span {
-      color: var(--green);
+      color: var(--text);
     }
 
     .hero-description {
@@ -141,9 +129,11 @@
     }
 
     .meta span {
-      border: 1px solid var(--line);
+      border: 1px solid #D4D4D4;
+      background: #F5F5F5;
+      color: #555555;
       padding: 7px 11px;
-      border-radius: 3px;
+      border-radius: 0;
     }
 
     .toc {
@@ -155,10 +145,11 @@
 
     .toc a {
       color: var(--muted);
-      border: 1px solid var(--line);
+      border: 1px solid #D4D4D4;
+      background: #FFFFFF;
       padding: 7px 12px;
       font-size: 11px;
-      border-radius: 3px;
+      border-radius: 0;
       transition: .2s;
     }
 
@@ -174,9 +165,9 @@
     .video-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
+      background: #F5F5F5;
       border: 1px solid var(--line);
-      box-shadow: 0 0 45px rgba(165,255,120,.05);
+      box-shadow: none;
       overflow: hidden;
     }
 
@@ -211,6 +202,7 @@
       letter-spacing: -1.5px;
       line-height: 1.1;
       margin-bottom: 23px;
+      color: var(--text);
     }
 
     .section-intro {
@@ -221,7 +213,8 @@
 
     .resource-list {
       display: grid;
-      gap: 12px;
+      gap: 0;
+      border-top: 1px solid var(--line);
     }
 
     .resource {
@@ -230,21 +223,23 @@
       justify-content: space-between;
       gap: 15px;
       padding: 17px 19px;
-      background: var(--panel);
+      background: #FFFFFF;
       border: 1px solid var(--line);
-      border-radius: 4px;
+      border-top: 0;
+      border-radius: 0;
       transition: .2s;
     }
 
     .resource:hover {
-      border-color: rgba(165,255,120,.4);
-      background: var(--panel2);
+      border-color: #D4D4D4;
+      background: #F5F5F5;
     }
 
     .resource-info strong {
       display: block;
       font-size: 14px;
       margin-bottom: 3px;
+      color: var(--text);
     }
 
     .resource-info small {
@@ -260,7 +255,7 @@
     }
 
     .resource-group {
-      color: var(--cyan);
+      color: var(--muted);
       font-family: 'DM Mono', monospace;
       font-size: 11px;
       letter-spacing: 2px;
