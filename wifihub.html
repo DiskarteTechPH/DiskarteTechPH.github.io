@@ -14,14 +14,14 @@
 
 <style>
 :root {
-  --bg: #080b09;
-  --panel: #101713;
-  --panel2: #151f19;
-  --green: #a5ff78;
-  --cyan: #70e9d2;
-  --white: #e9f1eb;
-  --muted: #89978d;
-  --border: rgba(165,255,120,.15);
+  --bg: #FFFFFF;
+  --panel: #FFFFFF;
+  --panel2: #F5F5F5;
+  --accent: #FF4F00;
+  --text: #111111;
+  --muted: #555555;
+  --border: #D4D4D4;
+  --border-soft: #E5E5E5;
 }
 
 * {
@@ -35,12 +35,8 @@ html {
 }
 
 body {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(165,255,120,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(165,255,120,.025) 1px, transparent 1px);
-  background-size: 35px 35px;
-  color: var(--white);
+  background: var(--bg);
+  color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   line-height: 1.7;
 }
@@ -61,11 +57,10 @@ a {
 
 header {
   border-bottom: 1px solid var(--border);
-  background: rgba(8,11,9,.94);
+  background: #FFFFFF;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(12px);
 }
 
 .nav {
@@ -80,11 +75,11 @@ header {
   font-size: 17px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: var(--white);
+  color: var(--text);
 }
 
 .brand span {
-  color: var(--green);
+  color: var(--text);
 }
 
 .nav-label {
@@ -98,7 +93,7 @@ header {
 }
 
 .eyebrow {
-  color: var(--green);
+  color: var(--accent);
   font-size: 11px;
   letter-spacing: 2px;
   margin-bottom: 22px;
@@ -110,11 +105,12 @@ header {
   letter-spacing: -4px;
   max-width: 850px;
   margin-bottom: 25px;
+  color: var(--text);
 }
 
 .hero h1 span {
   display: block;
-  color: var(--green);
+  color: var(--text);
 }
 
 .hero-description {
@@ -132,8 +128,8 @@ header {
 
 .tag {
   border: 1px solid var(--border);
-  background: var(--panel);
-  color: var(--cyan);
+  background: var(--panel2);
+  color: var(--text);
   padding: 7px 12px;
   font-family: 'DM Mono', monospace;
   font-size: 10px;
@@ -153,7 +149,7 @@ header {
 }
 
 .section-number {
-  color: var(--green);
+  color: var(--accent);
   font-family: 'DM Mono', monospace;
   font-size: 12px;
 }
@@ -161,6 +157,7 @@ header {
 .section-heading h2 {
   font-size: 25px;
   letter-spacing: -.5px;
+  color: var(--text);
 }
 
 .intro {
@@ -176,7 +173,7 @@ header {
 }
 
 .toc-title {
-  color: var(--green);
+  color: var(--accent);
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   letter-spacing: 2px;
@@ -193,12 +190,12 @@ header {
   color: var(--muted);
   font-size: 13px;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255,255,255,.05);
-  transition: .2s;
+  border-bottom: 1px solid var(--border-soft);
+  transition: color .2s;
 }
 
 .toc a:hover {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .card-grid {
@@ -215,7 +212,7 @@ header {
 }
 
 .card h3 {
-  color: var(--green);
+  color: var(--text);
   font-size: 16px;
   margin-bottom: 8px;
 }
@@ -235,6 +232,7 @@ header {
 .step h3 {
   font-size: 18px;
   margin-bottom: 12px;
+  color: var(--text);
 }
 
 .step p {
@@ -244,7 +242,7 @@ header {
 }
 
 .step-number {
-  color: var(--green);
+  color: var(--accent);
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   letter-spacing: 2px;
@@ -252,12 +250,12 @@ header {
 }
 
 pre {
-  background: #050806;
-  border: 1px solid rgba(112,233,210,.18);
+  background: #F5F5F5;
+  border: 1px solid var(--border);
   padding: 18px;
   overflow-x: auto;
   margin: 15px 0;
-  color: var(--cyan);
+  color: #111111;
   font-family: 'DM Mono', monospace;
   font-size: 12px;
   line-height: 1.8;
@@ -265,8 +263,8 @@ pre {
 }
 
 .note {
-  border-left: 3px solid var(--green);
-  background: rgba(165,255,120,.055);
+  border-left: 3px solid var(--accent);
+  background: #F5F5F5;
   padding: 15px 18px;
   margin: 18px 0;
   color: var(--muted);
@@ -274,16 +272,16 @@ pre {
 }
 
 .note strong {
-  color: var(--green);
+  color: var(--text);
 }
 
 .warning {
-  border-left-color: #e9c56c;
-  background: rgba(233,197,108,.055);
+  border-left-color: #B7791F;
+  background: #FAF7F0;
 }
 
 .warning strong {
-  color: #e9c56c;
+  color: #8A5A12;
 }
 
 .resource {
@@ -298,7 +296,7 @@ pre {
 }
 
 .resource strong {
-  color: var(--white);
+  color: var(--text);
   font-size: 14px;
 }
 
@@ -308,18 +306,20 @@ pre {
 }
 
 .resource .file-label {
-  color: var(--cyan);
+  color: var(--accent);
   font-family: 'DM Mono', monospace;
   font-size: 10px;
 }
 
 .status {
   display: inline-block;
-  color: var(--green);
+  color: var(--text);
   font-family: 'DM Mono', monospace;
   font-size: 10px;
   border: 1px solid var(--border);
+  background: var(--panel2);
   padding: 4px 8px;
+  margin-top: 10px;
 }
 
 footer {
@@ -338,7 +338,7 @@ footer {
 }
 
 .footer-brand {
-  color: var(--green);
+  color: var(--text);
   font-weight: 700;
   letter-spacing: 1px;
 }
