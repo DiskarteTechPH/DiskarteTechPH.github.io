@@ -1,1181 +1,1403 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PEP Engine - Flagship Projector Calibration</title>
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TMWTLVQG3H"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-TMWTLVQG3H');
-    </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #FFFFFF;
-            --surface: #FFFFFF;
-            --surface-soft: #F5F5F5;
-            --text: #111111;
-            --muted: #555555;
-            --accent: #FF4F00;
-            --line: #D4D4D4;
-            --line-soft: #E5E5E5;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 25px;
-        }
-
-        body {
-            font-family: 'Space Grotesk', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        /* BACK TO HOMEPAGE */
-
-        .home-nav {
-            text-align: center;
-            margin: 35px 0 20px;
-        }
-
-        .home-nav a {
-            display: inline-block;
-            background: #111111;
-            color: #FFFFFF;
-            font-size: 1rem;
-            font-family: 'DM Mono', monospace;
-            font-weight: 500;
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 2px;
-            border: 1px solid #111111;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            transition: all .2s ease;
-        }
-
-        .home-nav a:hover,
-        .home-nav a:active,
-        .home-nav a:focus-visible {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #FFFFFF;
-        }
-
-        /* TOP SECTION */
-
-        .hero-section {
-            text-align: center;
-            background: #FFFFFF;
-            padding: 50px 20px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .banner-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 30px;
-            margin-bottom: 30px;
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .hero-banner-img,
-        .comparison-banner-img {
-            flex: 1 1 0;
-            width: 100%;
-            max-width: 440px;
-            height: 230px;
-            object-fit: contain;
-            box-sizing: border-box;
-            border-radius: 2px;
-            background: #FFFFFF;
-        }
-
-        .hero-banner-img,
-        .comparison-banner-img {
-            border: 1px solid var(--line);
-        }
-
-        .matrix-banner-img {
-            display: block;
-            width: 100%;
-            max-width: 760px;
-            max-height: 360px;
-            height: auto;
-            object-fit: contain;
-            box-sizing: border-box;
-            margin: 20px auto 0;
-            border-radius: 2px;
-            border: 1px solid var(--line);
-            background: #FFFFFF;
-        }
-
-        h1 {
-            color: var(--text);
-            font-size: 2.8rem;
-            margin: 20px 0 10px;
-            text-transform: uppercase;
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            color: var(--muted);
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* FLAGSHIP TECHNICAL DATA */
-
-        .system-panel {
-            background: #FFFFFF;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            padding: 25px;
-            max-width: 900px;
-            margin: 25px auto 10px;
-            text-align: left;
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        .system-heading {
-            color: var(--text);
-            margin-top: 0;
-            font-size: 1.15rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 12px;
-            margin-bottom: 25px;
-            text-align: center;
-            font-weight: 700;
-        }
-
-        .system-heading span {
-            color: var(--accent);
-        }
-
-        .system-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .system-column {
-            background: #F5F5F5;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            padding: 18px;
-            max-height: 420px;
-            overflow-y: auto;
-        }
-
-        .system-column h4 {
-            color: var(--text);
-            margin-top: 0;
-            font-size: 1rem;
-            text-transform: uppercase;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 8px;
-            margin-bottom: 12px;
-        }
-
-        .system-column h4 span {
-            color: var(--accent);
-        }
-
-        .system-column p {
-            margin: 0 0 12px;
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-
-        .system-column strong {
-            color: var(--text);
-        }
-
-        .system-column .important {
-            color: var(--accent);
-        }
-
-        .system-column .technical-note {
-            margin-top: 12px;
-            padding-top: 8px;
-            border-top: 1px solid var(--line);
-            font-size: 0.8rem;
-            font-style: italic;
-        }
-
-        .purchase-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            border-top: 1px solid var(--line);
-            padding-top: 22px;
-            margin-top: 25px;
-        }
-
-        .purchase-buttons a {
-            padding: 15px 30px;
-            text-decoration: none;
-            border-radius: 2px;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            transition: .2s;
-            letter-spacing: .5px;
-            text-align: center;
-            background: var(--text);
-            color: #FFFFFF;
-            border: 1px solid var(--text);
-        }
-
-        .purchase-buttons a:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-
-        .purchase-buttons a.kofi {
-            background: #FFFFFF;
-            color: var(--text);
-            border: 1px solid var(--text);
-        }
-
-        .purchase-buttons a.kofi:hover {
-            background: var(--text);
-            color: #FFFFFF;
-        }
-
-        @media (max-width: 768px) {
-            .system-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-        }
-
-        /* MIDDLE SECTION */
-
-        .showcase-list {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .test-block {
-            background: #FFFFFF;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            overflow: hidden;
-            padding: 20px;
-        }
-
-        .block-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 15px;
-            text-transform: uppercase;
-            border-left: 3px solid var(--accent);
-            padding-left: 12px;
-        }
-
-        /* ALIGNED IMAGE DISPLAY */
-
-        .media-group {
-            display: grid;
-            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
-            align-items: stretch;
-            gap: 20px;
-        }
-
-        .poster-container,
-        .slide-container {
-            min-width: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: #F5F5F5;
-            border: 1px solid var(--line-soft);
-            border-radius: 2px;
-        }
-
-        .poster-container img,
-        .slide-container img {
-            display: block;
-            width: 100%;
-            height: 260px;
-            object-fit: contain;
-            border-radius: 0;
-            box-sizing: border-box;
-        }
-
-        .poster-container img,
-        .slide-container img {
-            border: 1px solid var(--line);
-        }
-
-        @media (max-width: 768px) {
-            .media-group {
-                grid-template-columns: 1fr;
-            }
-
-            .poster-container img,
-            .slide-container img {
-                height: auto;
-                max-height: 360px;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .hero-banner-img,
-            .comparison-banner-img {
-                flex: 1 1 100%;
-                max-width: 100%;
-                height: auto;
-                max-height: 220px;
-            }
-
-            .matrix-banner-img {
-                max-height: 240px;
-            }
-        }
-
-        .test-description {
-            margin-top: 15px;
-            color: var(--muted);
-        }
-
-        .pep-badge {
-            display: inline-block;
-            background: #F5F5F5;
-            color: var(--accent);
-            border: 1px solid var(--line);
-            font-family: 'DM Mono', monospace;
-            font-size: 0.72rem;
-            font-weight: 500;
-            padding: 5px 10px;
-            border-radius: 2px;
-            margin-top: 10px;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-        }
-
-        /* TECHNICAL EXPLANATION */
-
-        .technical-box {
-            background: #FFFFFF;
-            padding: 30px;
-            border: 1px solid var(--line);
-            border-top: 3px solid var(--accent);
-            border-radius: 2px;
-            margin-top: 50px;
-        }
-
-        .tech-heading {
-            color: var(--text);
-            font-size: 1.6rem;
-            text-transform: uppercase;
-            margin-top: 0;
-            margin-bottom: 20px;
-            letter-spacing: .5px;
-        }
-
-        .tech-heading::before {
-            content: "TECHNICAL OVERVIEW / ";
-            color: var(--accent);
-            font-family: 'DM Mono', monospace;
-            font-size: .7rem;
-            display: block;
-            margin-bottom: 10px;
-            letter-spacing: 1px;
-        }
-
-        .tech-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        @media (max-width: 768px) {
-            .tech-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .tech-item h3 {
-            color: var(--text);
-            margin-top: 0;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-        }
-
-        .tech-item h3::before {
-            content: "— ";
-            color: var(--accent);
-        }
-
-        .tech-item p {
-            color: var(--muted);
-            font-size: 0.95rem;
-            margin: 0;
-        }
-
-        /* INSTALLATION GUIDE */
-
-        .pep-installation-guide {
-            margin: 50px 0;
-        }
-
-        .installation-guide,
-        .setup-complete,
-        .optional-setup {
-            background: #FFFFFF;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .installation-guide h2,
-        .setup-complete h2,
-        .optional-setup h2 {
-            color: var(--text);
-            margin-top: 0;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 12px;
-        }
-
-        .installation-guide h2,
-        .setup-complete h2,
-        .optional-setup h2 {
-            font-size: 1.35rem;
-        }
-
-        .installation-guide h3 {
-            color: var(--accent);
-            font-size: 1rem;
-            margin-top: 25px;
-        }
-
-        .installation-guide p,
-        .setup-complete p,
-        .optional-setup p {
-            color: var(--muted);
-        }
-
-        .info-box,
-        .video-box,
-        .optional-note,
-        .zip-info,
-        .quick-check {
-            background: #F5F5F5;
-            border: 1px solid var(--line);
-            border-radius: 2px;
-            padding: 18px;
-            margin-top: 18px;
-        }
-
-        .info-box strong,
-        .video-box strong,
-        .zip-info strong {
-            color: var(--accent);
-        }
-
-        .quick-check h3 {
-            color: var(--text);
-            margin-top: 0;
-        }
-
-        .quick-check ul {
-            padding-left: 20px;
-            color: var(--muted);
-        }
-
-        .quick-check li {
-            margin-bottom: 8px;
-        }
-
-        /* CTA & FOOTER */
-
-        .cta-section {
-            text-align: center;
-            margin: 60px 0;
-            background: #FFFFFF;
-            padding: 40px 20px;
-            border-radius: 2px;
-            border: 1px solid var(--line);
-            border-top: 3px solid var(--accent);
-        }
-
-        .cta-section h2 {
-            color: var(--text);
-        }
-
-        .cta-btn-green {
-            display: inline-block;
-            background: var(--text);
-            color: #FFFFFF;
-            font-family: 'DM Mono', monospace;
-            font-size: 1rem;
-            font-weight: 500;
-            padding: 18px 30px;
-            text-decoration: none;
-            border-radius: 2px;
-            transition: .2s ease;
-            text-transform: uppercase;
-            letter-spacing: .5px;
-            margin-bottom: 40px;
-            border: 1px solid var(--text);
-        }
-
-        .cta-btn-green:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #FFFFFF;
-        }
-
-        .link-heading {
-            font-size: 1.25rem;
-            color: var(--text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            margin-top: 35px;
-            border-bottom: 1px solid var(--line);
-            padding-bottom: 8px;
-            display: inline-block;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .shop-btn {
-            background: #FFFFFF;
-            color: var(--text);
-            padding: 10px 25px;
-            text-decoration: none;
-            border-radius: 2px;
-            font-weight: 600;
-            border: 1px solid var(--text);
-            transition: .2s;
-            font-size: 0.9rem;
-        }
-
-        .shop-btn:hover {
-            background: var(--text);
-            color: #FFFFFF;
-        }
-
-        .social-btn {
-            background: #FFFFFF;
-            color: var(--text);
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 2px;
-            font-weight: 500;
-            border: 1px solid var(--line);
-            transition: .2s;
-            font-size: 0.9rem;
-        }
-
-        .social-btn:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #FFFFFF;
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2rem;
-                letter-spacing: -1px;
-            }
-
-            .technical-box {
-                padding: 22px;
-            }
-
-            .cta-btn-green {
-                font-size: .85rem;
-                padding: 15px 20px;
-            }
-
-            .system-panel {
-                margin-left: 12px;
-                margin-right: 12px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEP Engine - Flagship Projector Calibration</title>
+<meta name="theme-color" content="#FFFFFF">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TMWTLVQG3H"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-TMWTLVQG3H');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-soft: #F5F5F5;
+    --text: #111111;
+    --muted: #555555;
+    --accent: #FF4F00;
+    --line: #D4D4D4;
+    --line-soft: #E5E5E5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =====================================
+   SHARED HEADER / NAVBAR
+===================================== */
+
+.site-header {
+    width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.header-inner {
+    max-width: 1160px;
+    min-height: 72px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
+.brand-dark {
+    color: #111111;
+}
+
+.brand-orange {
+    color: #FF4F00;
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.header-links a {
+    color: #111111;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color .2s ease;
+}
+
+.header-links a:hover {
+    color: #FF4F00;
+}
+
+/* =====================================
+   BACK TO HOME - PLAIN TEXT ONLY
+===================================== */
+
+.home-nav {
+    text-align: center;
+    margin: 35px 0 20px;
+}
+
+.home-nav a {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: #111111;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color .2s ease;
+}
+
+.home-nav a:hover,
+.home-nav a:focus-visible {
+    background: transparent;
+    border: none;
+    color: #FF4F00;
+    outline: none;
+    box-shadow: none;
+}
+
+/* =====================================
+   TOP SECTION
+===================================== */
+
+.hero-section {
+    text-align: center;
+    background: #FFFFFF;
+    padding: 50px 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.banner-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-banner-img,
+.comparison-banner-img {
+    flex: 1 1 0;
+    width: 100%;
+    max-width: 440px;
+    height: 230px;
+    object-fit: contain;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+}
+
+.matrix-banner-img {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    max-height: 360px;
+    height: auto;
+    object-fit: contain;
+    box-sizing: border-box;
+    margin: 20px auto 0;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+}
+
+h1 {
+    color: var(--text);
+    font-size: 2.8rem;
+    margin: 20px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* =====================================
+   FLAGSHIP TECHNICAL DATA
+===================================== */
+
+.system-panel {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 25px;
+    max-width: 900px;
+    margin: 25px auto 10px;
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.system-heading {
+    color: var(--text);
+    margin-top: 0;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.system-heading span {
+    color: var(--accent);
+}
+
+.system-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.system-column {
+    background: #F5F5F5;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 18px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.system-column h4 {
+    color: var(--text);
+    margin-top: 0;
+    font-size: 1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.system-column h4 span {
+    color: var(--accent);
+}
+
+.system-column p {
+    margin: 0 0 12px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.system-column strong {
+    color: var(--text);
+}
+
+.system-column .important {
+    color: var(--accent);
+}
+
+.system-column .technical-note {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.purchase-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 25px;
+}
+
+.purchase-buttons a {
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: .2s;
+    letter-spacing: .5px;
+    text-align: center;
+    background: var(--text);
+    color: #FFFFFF;
+    border: 1px solid var(--text);
+}
+
+.purchase-buttons a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.purchase-buttons a.kofi {
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid var(--text);
+}
+
+.purchase-buttons a.kofi:hover {
+    background: var(--text);
+    color: #FFFFFF;
+}
+
+/* =====================================
+   MIDDLE SECTION
+===================================== */
+
+.showcase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.test-block {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.block-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+}
+
+/* ALIGNED IMAGE DISPLAY */
+
+.media-group {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    align-items: stretch;
+    gap: 20px;
+}
+
+.poster-container,
+.slide-container {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #F5F5F5;
+    border: 1px solid var(--line-soft);
+    border-radius: 2px;
+}
+
+.poster-container img,
+.slide-container img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    border-radius: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--line);
+}
+
+.test-description {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.pep-badge {
+    display: inline-block;
+    background: #F5F5F5;
+    color: var(--accent);
+    border: 1px solid var(--line);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 2px;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* =====================================
+   TECHNICAL EXPLANATION
+===================================== */
+
+.technical-box {
+    background: #FFFFFF;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 2px;
+    margin-top: 50px;
+}
+
+.tech-heading {
+    color: var(--text);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: .5px;
+}
+
+.tech-heading::before {
+    content: "TECHNICAL OVERVIEW / ";
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    display: block;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.tech-item h3 {
+    color: var(--text);
+    margin-top: 0;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.tech-item h3::before {
+    content: "— ";
+    color: var(--accent);
+}
+
+.tech-item p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* =====================================
+   INSTALLATION GUIDE
+===================================== */
+
+.pep-installation-guide {
+    margin: 50px 0;
+}
+
+.installation-guide,
+.setup-complete,
+.optional-setup {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.installation-guide h2,
+.setup-complete h2,
+.optional-setup h2 {
+    color: var(--text);
+    margin-top: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+    font-size: 1.35rem;
+}
+
+.installation-guide h3 {
+    color: var(--accent);
+    font-size: 1rem;
+    margin-top: 25px;
+}
+
+.installation-guide p,
+.setup-complete p,
+.optional-setup p {
+    color: var(--muted);
+}
+
+.info-box,
+.video-box,
+.optional-note,
+.zip-info,
+.quick-check {
+    background: #F5F5F5;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.info-box strong,
+.video-box strong,
+.zip-info strong {
+    color: var(--accent);
+}
+
+.quick-check h3 {
+    color: var(--text);
+    margin-top: 0;
+}
+
+.quick-check ul {
+    padding-left: 20px;
+    color: var(--muted);
+}
+
+.quick-check li {
+    margin-bottom: 8px;
+}
+
+/* =====================================
+   CTA SECTION
+===================================== */
+
+.cta-section {
+    text-align: center;
+    margin: 60px 0;
+    background: #FFFFFF;
+    padding: 40px 20px;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+}
+
+.cta-section h2 {
+    color: var(--text);
+}
+
+.cta-btn-green {
+    display: inline-block;
+    background: var(--text);
+    color: #FFFFFF;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 18px 30px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: .2s ease;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 40px;
+    border: 1px solid var(--text);
+}
+
+.cta-btn-green:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+.link-heading {
+    font-size: 1.25rem;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    margin-top: 35px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    display: inline-block;
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.shop-btn {
+    background: #FFFFFF;
+    color: var(--text);
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 600;
+    border: 1px solid var(--text);
+    transition: .2s;
+    font-size: 0.9rem;
+}
+
+.shop-btn:hover {
+    background: var(--text);
+    color: #FFFFFF;
+}
+
+.social-btn {
+    background: #FFFFFF;
+    color: var(--text);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    transition: .2s;
+    font-size: 0.9rem;
+}
+
+.social-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+/* =====================================
+   SHARED FOOTER
+===================================== */
+
+.site-footer {
+    width: 100%;
+    background: #FFFFFF;
+    border-top: 1px solid var(--line-soft);
+    margin-top: 40px;
+}
+
+.footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 38px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+}
+
+.footer-note {
+    color: #555555;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: .055em;
+    line-height: 1.9;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+    .system-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .media-group {
+        grid-template-columns: 1fr;
+    }
+
+    .poster-container img,
+    .slide-container img {
+        height: auto;
+        max-height: 360px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        min-height: 64px;
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .header-brand {
+        font-size: 13px;
+    }
+
+    .header-links {
+        gap: 14px;
+    }
+
+    .header-links a {
+        font-size: 11px;
+    }
+
+    .hero-banner-img,
+    .comparison-banner-img {
+        flex: 1 1 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: 220px;
+    }
+
+    .matrix-banner-img {
+        max-height: 240px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        letter-spacing: -1px;
+    }
+
+    .technical-box {
+        padding: 22px;
+    }
+
+    .cta-btn-green {
+        font-size: .85rem;
+        padding: 15px 20px;
+    }
+
+    .system-panel {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .footer-inner {
+        padding: 30px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .footer-note {
+        text-align: left;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- 1. TOP SECTION: BRANDING & BANNERS -->
+<!-- =====================================
+     SHARED HEADER
+===================================== -->
 
-    <div class="hero-section">
+<header class="site-header">
+    <div class="header-inner">
 
-        <div class="banner-container">
-            <img src="hero-banner.png"
-                 alt="PEP Engine Core Breakdown Blueprint"
-                 class="hero-banner-img">
+        <a href="index.html" class="header-brand">
+            <span class="brand-dark">DISKARTE</span>
+            <span class="brand-orange">TECH PH</span>
+        </a>
 
-            <img src="comparison-banner.png"
-                 alt="PEP Engine Before vs After Comparison"
-                 class="comparison-banner-img">
-        </div>
+        <nav class="header-links">
+            <a >Sotfware</a>
+            <a >Development</a>
+            <a >005</a>
+        </nav>
 
-        <img src="compatibility-matrix.png"
-             alt="PEP Engine Ecosystem Compatibility Matrix"
-             class="matrix-banner-img">
+    </div>
+</header>
 
-        <h1>Upgrade Your HY300 Unbranded Projector with PEP Player & PEP Engine</h1>
+<!-- =====================================
+     TOP SECTION: BANNERS
+===================================== -->
 
-        <p class="subtitle">
-            Professional calibration and software tuning made for budget projectors
-        </p>
+<div class="hero-section">
+
+    <div class="banner-container">
+
+        <img src="hero-banner.png"
+             alt="PEP Engine Core Breakdown Blueprint"
+             class="hero-banner-img">
+
+        <img src="comparison-banner.png"
+             alt="PEP Engine Before vs After Comparison"
+             class="comparison-banner-img">
 
     </div>
 
-    <!-- FLAGSHIP TECHNICAL DATA & QUICK CHECKOUT HUBS -->
+    <img src="compatibility-matrix.png"
+         alt="PEP Engine Ecosystem Compatibility Matrix"
+         class="matrix-banner-img">
 
-    <div class="system-panel">
+    <h1>Upgrade Your HY300 Unbranded Projector with PEP Player &amp; PEP Engine</h1>
 
-        <h3 class="system-heading">
-            <span>⚡</span> SYSTEM TUNING & OPTIMIZATION
-        </h3>
+    <p class="subtitle">
+        Professional calibration and software tuning made for budget projectors
+    </p>
 
-        <div class="system-grid">
+</div>
 
-            <!-- COLUMN A -->
+<!-- =====================================
+     FLAGSHIP TECHNICAL DATA
+===================================== -->
 
-            <div class="system-column">
+<div class="system-panel">
 
-                <h4><span>01 /</span> Main Features</h4>
+    <h3 class="system-heading">
+        <span>⚡</span> SYSTEM TUNING &amp; OPTIMIZATION
+    </h3>
 
-                <p><strong>🎨 Color Profiles:</strong> Cycle instantly between Dynamic, Vivid, Standard, Cinematic, and Black & White Modes.</p>
+    <div class="system-grid">
 
-                <p><strong>🌓 Environment Switcher:</strong> Quick-toggle presets calibrated for Ambient Daylight and Night room conditions.</p>
+        <!-- COLUMN A -->
 
-                <p><strong>⚡ Lag-Free Performance:</strong> The system runs smoothly, ensuring no delays or interruptions in audio and video.</p>
+        <div class="system-column">
 
-                <p><strong>🔎 Clearer & Sharper:</strong> It sharpens the details of the show so the image isn't blurry.</p>
+            <h4><span>01 /</span> Main Features</h4>
 
-                <p><strong>🎬 HDR Tone-Mapping:</strong> The lighting and shadows are adjusted so that details remain visible even in dark scenes.</p>
+            <p><strong>🎨 Color Profiles:</strong> Cycle instantly between Dynamic, Vivid, Standard, Cinematic, and Black &amp; White Modes.</p>
 
-                <p><strong>🔊 Audio Compressor:</strong> Boosts built-in sound up to 150% with custom soft-clipping equalization.</p>
+            <p><strong>🌓 Environment Switcher:</strong> Quick-toggle presets calibrated for Ambient Daylight and Night room conditions.</p>
 
-                <p><strong>💛 Subtitle Engine:</strong> Hardcoded high-contrast Yellow with solid borders for absolute readability.</p>
+            <p><strong>⚡ Lag-Free Performance:</strong> The system runs smoothly, ensuring no delays or interruptions in audio and video.</p>
 
-                <p><strong>📐 Dynamic Keystone:</strong> Shift, pan, and zoom display coordinates dynamically using your remote control inside active video playback.</p>
+            <p><strong>🔎 Clearer &amp; Sharper:</strong> It sharpens the details of the show so the image isn't blurry.</p>
 
-                <p><strong>🔄 Master Reset:</strong> Instantly restores everything back to the default golden calibration setup.</p>
+            <p><strong>🎬 HDR Tone-Mapping:</strong> The lighting and shadows are adjusted so that details remain visible even in dark scenes.</p>
+
+            <p><strong>🔊 Audio Compressor:</strong> Boosts built-in sound up to 150% with custom soft-clipping equalization.</p>
+
+            <p><strong>💛 Subtitle Engine:</strong> Hardcoded high-contrast Yellow with solid borders for absolute readability.</p>
+
+            <p><strong>📐 Dynamic Keystone:</strong> Shift, pan, and zoom display coordinates dynamically using your remote control inside active video playback.</p>
+
+            <p><strong>🔄 Master Reset:</strong> Instantly restores everything back to the default golden calibration setup.</p>
+
+        </div>
+
+        <!-- COLUMN B -->
+
+        <div class="system-column">
+
+            <h4><span>02 /</span> Technical Details</h4>
+
+            <p><strong>📢 IMPORTANT REMINDER:</strong> This applies only to content watched via USB or streaming sites within the PEP Player. It will NOT work on the actual Netflix, YouTube, or Disney+ apps.</p>
+
+            <p><strong>🕹️ Supported Hardware:</strong> Magcubic HY Series (HY300, HY300 Pro, HY320, HY350), Coalus, Transpeed, Salange, and generic Android lifestyle panels.</p>
+
+            <p><strong>🧠 Target SOC / RAM:</strong> Allwinner H713, Amlogic S905, Rockchip RK3128 / RK3229. Fully optimized for resource-constrained 1GB setups.</p>
+
+            <p style="margin-top:12px; margin-bottom:6px; font-weight:bold; text-transform:uppercase; letter-spacing:.5px; color:#111111;">
+                🛠️ Free Apps Needed (Get on Play Store):
+            </p>
+
+            <p>• <strong>For ZIP Extraction:</strong> ZArchiver or AnExplorer (To extract the download pack).</p>
+
+            <p>• <strong>For Text Viewing:</strong> FX File Explorer or QuickEdit (To select &amp; copy your configuration code).</p>
+
+            <p>• <strong>Remote Control App:</strong> Bluetooth Keyboard &amp; Mouse by Appground IO.</p>
+
+            <p class="technical-note">
+                Build: PEP-ENGINE v2.6-RELEASE | 100% Hardware Safe | Independent Research &amp; Development Suite.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- QUICK BUY BUTTONS -->
+
+    <div class="purchase-buttons">
+
+        <a href="https://raket.ph/diskartetechph"
+           target="_blank"
+           rel="noopener noreferrer">
+            🛒 Buy via Raket-PH (₱499)
+        </a>
+
+        <a href="https://ko-fi.com/diskartetechofficialpepenginestore"
+           class="kofi"
+           target="_blank"
+           rel="noopener noreferrer">
+            ☕ Buy via Ko-fi ($9.99)
+        </a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <!-- =====================================
+         LIVE HARDWARE STRESS TESTS
+    ====================================== -->
+
+    <h2 style="color:#111111; border-bottom:1px solid #D4D4D4; padding-bottom:10px; margin-bottom:30px; text-transform:uppercase; letter-spacing:1px;">
+        Live Hardware Stress Tests
+    </h2>
+
+    <div class="showcase-list">
+
+        <!-- BLOCK 1 -->
+
+        <div class="test-block">
+
+            <div class="block-title">1. Ultra Micro-Contrast Test</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster1.png" alt="Ready or Not Movie Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide1.png" alt="Extreme Close-Up Calibration">
+                </div>
 
             </div>
 
-            <!-- COLUMN B -->
+            <p class="test-description">
+                Forces hidden fine details like iris reflections and individual eyelashes to render with sharp clarity from the movie <em>Ready or Not</em>.
+            </p>
 
-            <div class="system-column">
+            <span class="pep-badge">Sharpness Overdrive</span>
 
-                <h4><span>02 /</span> Technical Details</h4>
+        </div>
 
-                <p><strong>📢 IMPORTANT REMINDER:</strong> This applies only to content watched via USB or streaming sites within the PEP Player. It will NOT work on the actual Netflix, YouTube, or Disney+ apps.</p>
+        <!-- BLOCK 2 -->
 
-                <p><strong>🕹️ Supported Hardware:</strong> Magcubic HY Series (HY300, HY300 Pro, HY320, HY350), Coalus, Transpeed, Salange, and generic Android lifestyle panels.</p>
+        <div class="test-block">
 
-                <p><strong>🧠 Target SOC / RAM:</strong> Allwinner H713, Amlogic S905, Rockchip RK3128 / RK3229. Fully optimized for resource-constrained 1GB setups.</p>
+            <div class="block-title">2. Teal &amp; Orange Separation</div>
 
-                <p style="margin-top:12px; margin-bottom:6px; font-weight:bold; text-transform:uppercase; letter-spacing:.5px; color:#111111;">🛠️ Free Apps Needed (Get on Play Store):</p>
+            <div class="media-group">
 
-                <p>• <strong>For ZIP Extraction:</strong> ZArchiver or AnExplorer (To extract the download pack).</p>
+                <div class="poster-container">
+                    <img src="poster2.png" alt="Ready or Not Movie Poster">
+                </div>
 
-                <p>• <strong>For Text Viewing:</strong> FX File Explorer or QuickEdit (To select & copy your configuration code).</p>
+                <div class="slide-container">
+                    <img src="slide2.png" alt="Teal &amp; Orange Calibration">
+                </div>
 
-                <p>• <strong>Remote Control App:</strong> Bluetooth Keyboard & Mouse by Appground IO.</p>
+            </div>
 
-                <p class="technical-note">
-                    Build: PEP-ENGINE v2.6-RELEASE | 100% Hardware Safe | Independent Research & Development Suite.
+            <p class="test-description">
+                Isolates conflicting Hollywood dual color temperatures flawlessly without distorting natural skin tones.
+            </p>
+
+            <span class="pep-badge">Dual Temp Balance</span>
+
+        </div>
+
+        <!-- BLOCK 3 -->
+
+        <div class="test-block">
+
+            <div class="block-title">3. Texture Mapping Test</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster3.png" alt="The Death of Robin Hood Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide3.png" alt="Texture Mapping Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Recovers skin depth and fine gray-to-white hair resolution from Robinhood in <em>The Death of Robin Hood</em> that usually merges into a flat blur on default firmware.
+            </p>
+
+            <span class="pep-badge">Texture Recovery</span>
+
+        </div>
+
+        <!-- BLOCK 4 -->
+
+        <div class="test-block">
+
+            <div class="block-title">4. Chroma Isolation Test</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster4.png" alt="My Royal Nemesis Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide4.png" alt="Chroma Isolation Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Pushes vibrant neon blues from Shin Seo-ri's tracking suit in <em>My Royal Nemesis</em> while keeping the human face perfectly warm, lifelike, and isolated.
+            </p>
+
+            <span class="pep-badge">Chroma Separation</span>
+
+        </div>
+
+        <!-- BLOCK 5 -->
+
+        <div class="test-block">
+
+            <div class="block-title">5. Subtitle Edge Anti-Aliasing (480p Stress Test)</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster5.png" alt="SLine">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide5.png" alt="Subtitle Edge Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Completely removes jagged pixel edges from yellow and white streaming text from Arin's scene in <em>SLine</em> at a low-res 480p source.
+            </p>
+
+            <span class="pep-badge">Anti-Aliasing</span>
+
+        </div>
+
+        <!-- BLOCK 6 -->
+
+        <div class="test-block">
+
+            <div class="block-title">6. Highlight Clipping Protection (480p Stress Test)</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster6.png" alt="K-Drama Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide6.png" alt="Highlight Protection Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Prevents bright misty and foggy daylight backdrops from washing out facial gradients in low-resolution K-Drama formats (Arin).
+            </p>
+
+            <span class="pep-badge">Highlight Control</span>
+
+        </div>
+
+        <!-- BLOCK 7 -->
+
+        <div class="test-block">
+
+            <div class="block-title">7. Moreno/Olive Skin Recovery (480p Stress Test)</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster7.png" alt="Citadel Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide7.png" alt="Moreno Skin Recovery Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Ensures rich, warm tan tones remain perfectly natural under harsh daylight exposure from Priyanka Chopra's close-up in <em>Citadel</em>.
+            </p>
+
+            <span class="pep-badge">Tone Restoration</span>
+
+        </div>
+
+        <!-- BLOCK 8 -->
+
+        <div class="test-block">
+
+            <div class="block-title">8. Cold Light Gradient (480p Stress Test)</div>
+
+            <div class="media-group">
+
+                <div class="poster-container">
+                    <img src="poster8.png" alt="Disclosure Day Poster">
+                </div>
+
+                <div class="slide-container">
+                    <img src="slide8.png" alt="Cold Light Calibration">
+                </div>
+
+            </div>
+
+            <p class="test-description">
+                Maintains dynamic range separation even under a heavily blue/cyan-graded cinematic atmosphere from Margaret Fairchild's scene in <em>Disclosure Day</em>.
+            </p>
+
+            <span class="pep-badge">Micro-Contrast</span>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE 2 NAVIGATION -->
+
+    <div style="text-align:center; margin:50px 0 20px;">
+
+        <a href="index2.html"
+           style="display:inline-block; background:#111111; color:#FFFFFF; font-size:1rem; font-family:'DM Mono',monospace; font-weight:500; padding:15px 30px; text-decoration:none; border-radius:2px; border:1px solid #111111; text-transform:uppercase; letter-spacing:.5px; transition:all .2s ease;">
+            ➡️ View More Hardware Stress Tests (Page 2)
+        </a>
+
+    </div>
+
+    <!-- =====================================
+         TECHNICAL EXPLANATION
+    ====================================== -->
+
+    <div class="technical-box">
+
+        <div class="tech-heading">
+            The Secret Behind the PEP Engine
+        </div>
+
+        <div class="tech-grid">
+
+            <div class="tech-item">
+                <h3>1. Smart Performance Boost</h3>
+                <p>
+                    It goes beyond the HY300's factory setting limits. It directly adjusts the system to unlock the true beauty, color, and clarity hidden within your projector.
+                </p>
+            </div>
+
+            <div class="tech-item">
+                <h3>2. Natural Skin Tones &amp; Colors</h3>
+                <p>
+                    It does not alter all colors simultaneously, thereby avoiding annoying blue or green stains on the screen. It preserves natural skin tones while making background colors vivid.
+                </p>
+            </div>
+
+            <div class="tech-item">
+                <h3>3. Anti-Glare &amp; Better Contrast</h3>
+                <p>
+                    Budget projectors often suffer from glaring whites during bright scenes (such as sunlight or the sky). This feature automatically reduces excessive brightness so you can still see the details on the screen.
+                </p>
+            </div>
+
+            <div class="tech-item">
+                <h3>4. Smoother Text &amp; Subtitles</h3>
+                <p>
+                    When low-resolution video (such as 480p) is enlarged, the edges of text and subtitles become jagged or pixelated. The PEP Player cleans this up, making the characters smooth, rounded, and easy to read.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         INSTALLATION GUIDE
+    ====================================== -->
+
+    <div class="pep-installation-guide">
+
+        <section class="installation-guide">
+
+            <h2>📥 INSTALLATION GUIDE</h2>
+
+            <h3>STEP 1 — INSTALL PEP PLAYER</h3>
+            <p>
+                Install the included <strong>PEP Player APK</strong> on your compatible Android projector or TV Box.
+            </p>
+
+            <h3>STEP 2 — OPEN PEP PLAYER</h3>
+            <p>
+                After installation, open <strong>PEP Player</strong> and allow any required permissions.
+            </p>
+
+            <h3>STEP 3 — ADD THE PEP ENGINE INPUT CODE</h3>
+            <p>
+                The <strong>PEP Engine Input Code</strong> is included inside the ZIP package.
+            </p>
+
+            <div class="info-box">
+                <strong>📁 FIND THE INPUT CODE</strong>
+                <p>
+                    Open the ZIP package and look for the file containing the <strong>Input Code</strong>.
+                </p>
+            </div>
+
+            <div class="video-box">
+                <strong>🎥 VIDEO INSTRUCTIONS INCLUDED</strong>
+                <p>
+                    A step-by-step video is included inside the ZIP file showing exactly how to copy and enter the Input Code into PEP Player.
+                </p>
+                <p>
+                    <strong>Tip:</strong> Follow the video while entering the code to avoid missing or changing any characters.
+                </p>
+            </div>
+
+            <h3>STEP 4 — APPLY THE CODE</h3>
+            <p>
+                Follow the included video instructions and enter the complete <strong>PEP Engine Input Code</strong> into PEP Player.
+            </p>
+
+            <h3>STEP 5 — RESTART PEP PLAYER</h3>
+            <p>
+                After applying the Input Code, close and reopen PEP Player so the settings can load properly.
+            </p>
+
+        </section>
+
+        <section class="setup-complete">
+
+            <h2>✅ SETUP COMPLETE</h2>
+
+            <p>Your PEP Player is now ready.</p>
+
+            <div class="quick-check">
+
+                <h3>🔍 QUICK CHECK</h3>
+
+                <ul>
+                    <li>✅ PEP Player opens normally</li>
+                    <li>✅ Input Code has been applied</li>
+                    <li>✅ Video playback works</li>
+                    <li>✅ Projected image is displayed normally</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+        <section class="optional-setup">
+
+            <h2>⚙️ OPTIONAL SETUP</h2>
+
+            <div class="optional-note">
+
+                <strong>💡 OPTIONAL LANG</strong>
+
+                <p>
+                    This section is only for users who need additional setup on an <strong>Android TV Box or Smart Projector</strong>.
+                </p>
+
+                <p>
+                    If PEP Player is already working properly on your device,
+                    <strong>you can skip this section.</strong>
                 </p>
 
             </div>
 
+            <div class="zip-info">
+
+                <strong>📦 ADVANCED DOCUMENTATION</strong>
+
+                <p>
+                    Additional technical documentation, advanced instructions, and creator information are included inside the ZIP package.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- =====================================
+         COMMERCIAL CTA
+    ====================================== -->
+
+    <div class="cta-section">
+
+        <h2>Ready to Unlock Your Projector's True Potential?</h2>
+
+        <p style="margin-bottom:30px; color:#555555;">
+            Stop putting up with a blurry, washed-out screen. Turn your room into a real home theater today!
+        </p>
+
+        <a href=""
+           class="cta-btn-green"
+           target="_blank">
+            Get PEP Player &amp; PEP Engine Optimization Pack For HY300 Projector Now
+        </a>
+
+        <!-- OFFICIAL SHOPS -->
+
+        <div class="link-heading">
+            Official Digital DISKARTETECHPH Store Shops
         </div>
 
-        <!-- QUICK BUY BUTTONS -->
-
-        <div class="purchase-buttons">
+        <div class="btn-group">
 
             <a href="https://raket.ph/diskartetechph"
+               class="shop-btn"
                target="_blank"
                rel="noopener noreferrer">
-                🛒 Buy via Raket-PH (₱499)
+                Raket-PH Shop
             </a>
 
             <a href="https://ko-fi.com/diskartetechofficialpepenginestore"
-               class="kofi"
+               class="shop-btn"
                target="_blank"
                rel="noopener noreferrer">
-                ☕ Buy via Ko-fi ($9.99)
+                Ko-fi Shop
+            </a>
+
+        </div>
+
+        <!-- SOCIAL MEDIA -->
+
+        <div class="link-heading">
+            Connect With Us
+        </div>
+
+        <div class="btn-group">
+
+            <a href="https://youtube.com/@diskartetechph"
+               class="social-btn"
+               target="_blank"
+               rel="noopener noreferrer">
+                YouTube Channel
             </a>
 
         </div>
 
     </div>
 
-    <div class="container">
+    <!-- =====================================
+         BACK TO HOME - PLAIN TEXT
+    ====================================== -->
 
-        <!-- 2. LIVE HARDWARE STRESS TESTS -->
+    <div class="home-nav">
+        <a href="index.html">BACK TO HOME</a>
+    </div>
 
-        <h2 style="color:#111111; border-bottom:1px solid #D4D4D4; padding-bottom:10px; margin-bottom:30px; text-transform:uppercase; letter-spacing:1px;">
-            Live Hardware Stress Tests
-        </h2>
+</div>
 
-        <div class="showcase-list">
+<!-- =====================================
+     SHARED FOOTER
+===================================== -->
 
-            <!-- BLOCK 1 -->
+<footer class="site-footer">
 
-            <div class="test-block">
-                <div class="block-title">1. Ultra Micro-Contrast Test</div>
+    <div class="footer-inner">
 
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster1.png" alt="Ready or Not Movie Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide1.png" alt="Extreme Close-Up Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Forces hidden fine details like iris reflections and individual eyelashes to render with sharp clarity from the movie <em>Ready or Not</em>.
-                </p>
-
-                <span class="pep-badge">Sharpness Overdrive</span>
-            </div>
-
-            <!-- BLOCK 2 -->
-
-            <div class="test-block">
-                <div class="block-title">2. Teal & Orange Separation</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster2.png" alt="Ready or Not Movie Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide2.png" alt="Teal & Orange Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Isolates conflicting Hollywood dual color temperatures flawlessly without distorting natural skin tones.
-                </p>
-
-                <span class="pep-badge">Dual Temp Balance</span>
-            </div>
-
-            <!-- BLOCK 3 -->
-
-            <div class="test-block">
-                <div class="block-title">3. Texture Mapping Test</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster3.png" alt="The Death of Robin Hood Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide3.png" alt="Texture Mapping Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Recovers skin depth and fine gray-to-white hair resolution from Robinhood in <em>The Death of Robin Hood</em> that usually merges into a flat blur on default firmware.
-                </p>
-
-                <span class="pep-badge">Texture Recovery</span>
-            </div>
-
-            <!-- BLOCK 4 -->
-
-            <div class="test-block">
-                <div class="block-title">4. Chroma Isolation Test</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster4.png" alt="My Royal Nemesis Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide4.png" alt="Chroma Isolation Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Pushes vibrant neon blues from Shin Seo-ri's tracking suit in <em>My Royal Nemesis</em> while keeping the human face perfectly warm, lifelike, and isolated.
-                </p>
-
-                <span class="pep-badge">Chroma Separation</span>
-            </div>
-
-            <!-- BLOCK 5 -->
-
-            <div class="test-block">
-                <div class="block-title">5. Subtitle Edge Anti-Aliasing (480p Stress Test)</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster5.png" alt="SLine">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide5.png" alt="Subtitle Edge Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Completely removes jagged pixel edges from yellow and white streaming text from Arin's scene in <em>SLine</em> at a low-res 480p source.
-                </p>
-
-                <span class="pep-badge">Anti-Aliasing</span>
-            </div>
-
-            <!-- BLOCK 6 -->
-
-            <div class="test-block">
-                <div class="block-title">6. Highlight Clipping Protection (480p Stress Test)</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster6.png" alt="K-Drama Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide6.png" alt="Highlight Protection Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Prevents bright misty and foggy daylight backdrops from washing out facial gradients in low-resolution K-Drama formats (Arin).
-                </p>
-
-                <span class="pep-badge">Highlight Control</span>
-            </div>
-
-            <!-- BLOCK 7 -->
-
-            <div class="test-block">
-                <div class="block-title">7. Moreno/Olive Skin Recovery (480p Stress Test)</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster7.png" alt="Citadel Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide7.png" alt="Moreno Skin Recovery Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Ensures rich, warm tan tones remain perfectly natural under harsh daylight exposure from Priyanka Chopra's close-up in <em>Citadel</em>.
-                </p>
-
-                <span class="pep-badge">Tone Restoration</span>
-            </div>
-
-            <!-- BLOCK 8 -->
-
-            <div class="test-block">
-                <div class="block-title">8. Cold Light Gradient (480p Stress Test)</div>
-
-                <div class="media-group">
-                    <div class="poster-container">
-                        <img src="poster8.png" alt="Disclosure Day Poster">
-                    </div>
-
-                    <div class="slide-container">
-                        <img src="slide8.png" alt="Cold Light Calibration">
-                    </div>
-                </div>
-
-                <p class="test-description">
-                    Maintains dynamic range separation even under a heavily blue/cyan-graded cinematic atmosphere from Margaret Fairchild's scene in <em>Disclosure Day</em>.
-                </p>
-
-                <span class="pep-badge">Micro-Contrast</span>
-            </div>
-
+        <div class="footer-brand">
+            <span class="brand-dark">DISKARTE</span>
+            <span class="brand-orange">TECH PH</span>
         </div>
 
-        <!-- PAGE 2 NAVIGATION -->
-
-        <div style="text-align:center; margin:50px 0 20px;">
-
-            <a href="index2.html"
-               style="display:inline-block; background:#111111; color:#FFFFFF; font-size:1rem; font-family:'DM Mono',monospace; font-weight:500; padding:15px 30px; text-decoration:none; border-radius:2px; border:1px solid #111111; text-transform:uppercase; letter-spacing:.5px; transition:all .2s ease;">
-                ➡️ View More Hardware Stress Tests (Page 2)
-            </a>
-
-        </div>
-
-        <!-- TECHNICAL EXPLANATION -->
-
-        <div class="technical-box">
-
-            <div class="tech-heading">
-                The Secret Behind the PEP Engine
-            </div>
-
-            <div class="tech-grid">
-
-                <div class="tech-item">
-                    <h3>1. Smart Performance Boost</h3>
-                    <p>
-                        It goes beyond the HY300's factory setting limits. It directly adjusts the system to unlock the true beauty, color, and clarity hidden within your projector.
-                    </p>
-                </div>
-
-                <div class="tech-item">
-                    <h3>2. Natural Skin Tones & Colors</h3>
-                    <p>
-                        It does not alter all colors simultaneously, thereby avoiding annoying blue or green stains on the screen. It preserves natural skin tones while making background colors vivid.
-                    </p>
-                </div>
-
-                <div class="tech-item">
-                    <h3>3. Anti-Glare & Better Contrast</h3>
-                    <p>
-                        Budget projectors often suffer from glaring whites during bright scenes (such as sunlight or the sky). This feature automatically reduces excessive brightness so you can still see the details on the screen.
-                    </p>
-                </div>
-
-                <div class="tech-item">
-                    <h3>4. Smoother Text & Subtitles</h3>
-                    <p>
-                        When low-resolution video (such as 480p) is enlarged, the edges of text and subtitles become jagged or pixelated. The PEP Player cleans this up, making the characters smooth, rounded, and easy to read.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- INSTALLATION GUIDE -->
-
-        <div class="pep-installation-guide">
-
-            <section class="installation-guide">
-
-                <h2>📥 INSTALLATION GUIDE</h2>
-
-                <h3>STEP 1 — INSTALL PEP PLAYER</h3>
-                <p>
-                    Install the included <strong>PEP Player APK</strong> on your compatible Android projector or TV Box.
-                </p>
-
-                <h3>STEP 2 — OPEN PEP PLAYER</h3>
-                <p>
-                    After installation, open <strong>PEP Player</strong> and allow any required permissions.
-                </p>
-
-                <h3>STEP 3 — ADD THE PEP ENGINE INPUT CODE</h3>
-                <p>
-                    The <strong>PEP Engine Input Code</strong> is included inside the ZIP package.
-                </p>
-
-                <div class="info-box">
-                    <strong>📁 FIND THE INPUT CODE</strong>
-                    <p>
-                        Open the ZIP package and look for the file containing the <strong>Input Code</strong>.
-                    </p>
-                </div>
-
-                <div class="video-box">
-                    <strong>🎥 VIDEO INSTRUCTIONS INCLUDED</strong>
-                    <p>
-                        A step-by-step video is included inside the ZIP file showing exactly how to copy and enter the Input Code into PEP Player.
-                    </p>
-                    <p>
-                        <strong>Tip:</strong> Follow the video while entering the code to avoid missing or changing any characters.
-                    </p>
-                </div>
-
-                <h3>STEP 4 — APPLY THE CODE</h3>
-                <p>
-                    Follow the included video instructions and enter the complete <strong>PEP Engine Input Code</strong> into PEP Player.
-                </p>
-
-                <h3>STEP 5 — RESTART PEP PLAYER</h3>
-                <p>
-                    After applying the Input Code, close and reopen PEP Player so the settings can load properly.
-                </p>
-
-            </section>
-
-            <section class="setup-complete">
-
-                <h2>✅ SETUP COMPLETE</h2>
-
-                <p>Your PEP Player is now ready.</p>
-
-                <div class="quick-check">
-
-                    <h3>🔍 QUICK CHECK</h3>
-
-                    <ul>
-                        <li>✅ PEP Player opens normally</li>
-                        <li>✅ Input Code has been applied</li>
-                        <li>✅ Video playback works</li>
-                        <li>✅ Projected image is displayed normally</li>
-                    </ul>
-
-                </div>
-
-            </section>
-
-            <section class="optional-setup">
-
-                <h2>⚙️ OPTIONAL SETUP</h2>
-
-                <div class="optional-note">
-
-                    <strong>💡 OPTIONAL LANG</strong>
-
-                    <p>
-                        This section is only for users who need additional setup on an <strong>Android TV Box or Smart Projector</strong>.
-                    </p>
-
-                    <p>
-                        If PEP Player is already working properly on your device,
-                        <strong>you can skip this section.</strong>
-                    </p>
-
-                </div>
-
-                <div class="zip-info">
-
-                    <strong>📦 ADVANCED DOCUMENTATION</strong>
-
-                    <p>
-                        Additional technical documentation, advanced instructions, and creator information are included inside the ZIP package.
-                    </p>
-
-                </div>
-
-            </section>
-
-        </div>
-
-        <!-- COMMERCIAL FOOTER -->
-
-        <div class="cta-section">
-
-            <h2>Ready to Unlock Your Projector's True Potential?</h2>
-
-            <p style="margin-bottom:30px; color:#555555;">
-                Stop putting up with a blurry, washed-out screen. Turn your room into a real home theater today!
-            </p>
-
-            <a href=""
-               class="cta-btn-green"
-               target="_blank">
-                Get PEP Player & PEP Engine Optimization Pack For HY300 Projector Now
-            </a>
-
-            <!-- OFFICIAL SHOPS -->
-
-            <div class="link-heading">
-                Official Digital DISKARTETECHPH Store Shops
-            </div>
-
-            <div class="btn-group">
-
-                <a href="https://raket.ph/diskartetechph"
-                   class="shop-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Raket-PH Shop
-                </a>
-
-                <a href="https://ko-fi.com/diskartetechofficialpepenginestore"
-                   class="shop-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Ko-fi Shop
-                </a>
-
-            </div>
-
-            <!-- SOCIAL MEDIA -->
-
-            <div class="link-heading">
-                Connect With Us
-            </div>
-
-            <div class="btn-group">
-
-                <a href="https://youtube.com/@diskartetechph"
-                   class="social-btn"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    YouTube Channel
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- BACK TO HOMEPAGE -->
-
-        <div class="home-nav">
-            <a href="index.html">BACK TO HOME</a>
+        <div class="footer-note">
+            OLD DEVICES. NEW POSSIBILITIES.<br>
+            © 2026 DISKARTE TECH PH
         </div>
 
     </div>
+
+</footer>
 
 </body>
 </html>
