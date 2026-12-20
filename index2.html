@@ -368,6 +368,30 @@
             border-color: var(--orange);
         }
 
+        /* BACK TO HOME */
+
+        .back-home-wrapper {
+            text-align: center;
+            margin: 35px 0 10px;
+        }
+
+        .back-home-btn {
+            display: inline-block;
+            color: var(--ink);
+            background: #FFFFFF;
+            border: 1px solid var(--ink);
+            padding: 9px 15px;
+            border-radius: 2px;
+            font: 12px var(--mono);
+            transition: .2s ease;
+        }
+
+        .back-home-btn:hover {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #FFFFFF;
+        }
+
         /* RESPONSIVE */
 
         @media (max-width: 768px) {
@@ -656,6 +680,14 @@
                 </a>
             </div>
 
+        </div>
+
+        <!-- BACK TO HOME -->
+
+        <div class="back-home-wrapper">
+            <a href="index.html" class="back-home-btn">
+                BACK TO HOME
+            </a>
         </div>
 
     </div>
