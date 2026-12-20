@@ -47,13 +47,15 @@ a {
 }
 
 .container {
-  width: min(1080px, 90%);
-  margin: auto;
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
 }
 
 .mono {
   font-family: 'DM Mono', monospace;
 }
+
+/* HEADER */
 
 header {
   border-bottom: 1px solid var(--border);
@@ -72,21 +74,37 @@ header {
 }
 
 .brand {
-  font-size: 17px;
+  color: #111111;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--text);
+  letter-spacing: -.035em;
+  white-space: nowrap;
 }
 
 .brand span {
-  color: var(--text);
+  color: #FF4F00;
 }
 
-.nav-label {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 2px;
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
+
+.nav-links a {
+  color: #555555;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color .2s ease;
+}
+
+.nav-links a:hover {
+  color: #FF4F00;
+}
+
+/* HERO */
 
 .hero {
   padding: 90px 0 65px;
@@ -136,6 +154,8 @@ header {
   letter-spacing: .5px;
 }
 
+/* SECTIONS */
+
 .section {
   padding: 45px 0;
   border-top: 1px solid var(--border);
@@ -164,6 +184,8 @@ header {
   color: var(--muted);
   max-width: 760px;
 }
+
+/* TABLE OF CONTENTS */
 
 .toc {
   background: var(--panel);
@@ -198,6 +220,8 @@ header {
   color: var(--accent);
 }
 
+/* CARDS */
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -221,6 +245,8 @@ header {
   color: var(--muted);
   font-size: 13px;
 }
+
+/* STEPS */
 
 .step {
   background: var(--panel);
@@ -249,6 +275,8 @@ header {
   margin-bottom: 8px;
 }
 
+/* CODE BLOCKS */
+
 pre {
   background: #F5F5F5;
   border: 1px solid var(--border);
@@ -261,6 +289,8 @@ pre {
   line-height: 1.8;
   white-space: pre;
 }
+
+/* NOTES */
 
 .note {
   border-left: 3px solid var(--accent);
@@ -283,6 +313,8 @@ pre {
 .warning strong {
   color: #8A5A12;
 }
+
+/* RESOURCES */
 
 .resource {
   display: flex;
@@ -311,6 +343,8 @@ pre {
   font-size: 10px;
 }
 
+/* STATUS */
+
 .status {
   display: inline-block;
   color: var(--text);
@@ -322,36 +356,99 @@ pre {
   margin-top: 10px;
 }
 
-/* CENTERED BACK TO HOME */
+/* BACK TO HOME — PLAIN TEXT ONLY */
+
 .back-link {
   display: block;
   width: fit-content;
   margin: 30px auto 0;
+  padding: 0;
   color: var(--accent);
   font-family: 'DM Mono', monospace;
   font-size: 11px;
   letter-spacing: 1px;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  transition: color .2s ease;
 }
 
+.back-link:hover {
+  color: var(--text);
+}
+
+/* FOOTER — MATCH HOMEPAGE */
+
 footer {
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
+  padding: 38px 0;
+  border-top: 1px solid var(--text);
+  background: #FFFFFF;
   margin-top: 40px;
 }
 
-.footer-inner {
+.footer-content {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 15px;
-  color: var(--muted);
-  font-size: 11px;
+  align-items: center;
+  gap: 20px;
 }
 
 .footer-brand {
-  color: var(--text);
+  color: #111111;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: -.025em;
+}
+
+.footer-brand span {
+  color: #FF4F00;
+}
+
+.footer-note {
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .055em;
+  line-height: 1.9;
+  text-align: right;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .container {
+    width: min(100% - 32px, 1160px);
+  }
+
+  .nav {
+    min-height: 64px;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-note {
+    text-align: left;
+  }
 }
 
 @media(max-width: 650px) {
@@ -375,9 +472,15 @@ footer {
   .step {
     padding: 18px;
   }
+}
 
-  .nav-label {
-    font-size: 8px;
+@media(max-width: 360px) {
+  .nav-links {
+    gap: 9px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
   }
 }
 </style>
@@ -387,13 +490,17 @@ footer {
 
 <header>
   <div class="container nav">
-    <a href="#" class="brand">
+
+    <a href="index.html" class="brand">
       DISKARTE <span>TECH PH</span>
     </a>
 
-    <div class="nav-label mono">
-      DIY TECH PROJECT / 001
-    </div>
+    <nav class="nav-links">
+      <a ="">DIY</a>
+      <a ="">TECH PROJECT</a>
+      <a ="">007</a>
+    </nav>
+
   </div>
 </header>
 
@@ -1005,14 +1112,14 @@ python -m http.server 8080 --directory ~/wifihub</pre>
 </main>
 
 <footer>
-  <div class="container footer-inner">
+  <div class="container footer-content">
 
-    <div>
-      <div class="footer-brand">DISKARTE TECH PH</div>
-      <div>DIY • TECH • INNOVATION</div>
+    <div class="footer-brand">
+      DISKARTE <span>TECH PH</span>
     </div>
 
-    <div class="mono">
+    <div class="footer-note">
+      INDEPENDENT DEVELOPMENT · REAL HARDWARE EXPERIMENTS<br>
       © 2026 DISKARTE TECH PH
     </div>
 
