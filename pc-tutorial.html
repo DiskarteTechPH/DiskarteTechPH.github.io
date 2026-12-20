@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Android Into Walkman — PC Tutorial | DISKARTE TECH PH</title>
+  <title>Android Into Walkman - PC Tutorial | DISKARTE TECH PH</title>
 
   <meta name="description" content="Android Into Walkman PC Tutorial by DISKARTE TECH PH. Discover how the project was created, watch the PC setup process, and find the applications, plugins, Sony Music resources, and ADB AppControl used in the project.">
 
@@ -59,8 +59,11 @@
       font-family: 'DM Mono', monospace;
     }
 
+    /* HEADER / NAVBAR */
+
     header {
-      padding: 23px 0;
+      width: 100%;
+      background: #FFFFFF;
       border-bottom: 1px solid var(--line);
     }
 
@@ -68,24 +71,45 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
+      min-height: 72px;
     }
 
     .brand {
-      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: -.5px;
+      letter-spacing: -.035em;
+      line-height: 1.2;
     }
 
-    .brand span {
-      color: var(--green);
+    .brand-dark {
+      color: #111111;
     }
 
-    .nav-label {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-align: right;
+    .brand-orange {
+      color: #FF4F00;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: #111111;
+      transition: color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #FF4F00;
     }
 
     .hero {
@@ -272,32 +296,90 @@
       color: var(--green);
     }
 
-    /* CENTERED BACK TO HOME */
+    /* BACK TO HOME — PLAIN TEXT ONLY */
+
     .back-link {
       display: block;
       width: fit-content;
       margin: 30px auto 0;
+      padding: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
       color: var(--green);
       font-family: 'DM Mono', monospace;
       font-size: 11px;
       letter-spacing: 1px;
+      text-decoration: none;
+      transition: color .2s ease;
     }
 
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: #111111;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* FOOTER */
+
     footer {
+      width: 100%;
       border-top: 1px solid var(--line);
-      padding: 35px 0;
-      color: var(--muted);
-      font-size: 11px;
+      background: #FFFFFF;
+      margin-top: 40px;
     }
 
     .footer-inner {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 20px;
+      padding: 38px 0;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+    }
+
+    .footer-note {
+      color: #555555;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .055em;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
     }
 
     @media (max-width: 650px) {
+      .nav {
+        min-height: 64px;
+        gap: 14px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 11px;
+      }
+
       .hero {
         padding: 70px 0 45px;
       }
@@ -319,8 +401,15 @@
         padding: 50px 0;
       }
 
-      .nav-label {
-        font-size: 9px;
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px 0;
+        gap: 12px;
+      }
+
+      .footer-note {
+        text-align: left;
       }
     }
   </style>
@@ -331,12 +420,14 @@
 <header>
   <div class="container nav">
     <a href="index.html" class="brand">
-      DISKARTE<span>TECH</span>PH
+      <span class="brand-dark">DISKARTE</span><span class="brand-orange">TECH PH</span>
     </a>
 
-    <div class="nav-label mono">
-      PROJECT / ANDROID INTO WALKMAN PC TUTORIAL
-    </div>
+    <nav class="nav-links">
+      <a >Walkman</a>
+      <a >PC</a>
+      <a >Tutorial</a>
+    </nav>
   </div>
 </header>
 
@@ -699,8 +790,16 @@
 
 <footer>
   <div class="container footer-inner">
-    <div>© 2026 DISKARTE TECH PH</div>
-    <div class="mono">OLD DEVICES. NEW POSSIBILITIES.</div>
+
+    <div class="footer-brand">
+      <span class="brand-dark">DISKARTE</span><span class="brand-orange">TECH PH</span>
+    </div>
+
+    <div class="footer-note">
+      OLD DEVICES. NEW POSSIBILITIES.<br>
+      © 2026 DISKARTE TECH PH
+    </div>
+
   </div>
 </footer>
 
