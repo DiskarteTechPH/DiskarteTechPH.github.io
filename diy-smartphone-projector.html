@@ -7,6 +7,8 @@
   <meta name="description" content="DIY Smartphone Projector by DISKARTE TECH PH. An independent hardware project featuring repurposed projector components, custom optical arrangements, and thermal management.">
   <title>DIY Smartphone Projector | DISKARTE TECH PH</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
@@ -42,6 +44,65 @@
     a:hover {
       color: var(--text);
     }
+
+    /* SHARED HEADER */
+
+    .site-header {
+      width: 100%;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .brand-dark {
+      color: #111111;
+    }
+
+    .brand-orange {
+      color: #FF4F00;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .header-links a {
+      color: #111111;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .2s ease;
+    }
+
+    .header-links a:hover {
+      color: #FF4F00;
+    }
+
+    /* MAIN CONTENT */
 
     .container {
       max-width: 1000px;
@@ -189,35 +250,73 @@
       border: 0;
     }
 
-    footer {
-      margin-top: 60px;
-      border-top: 1px solid var(--line);
-      padding-top: 25px;
-      color: var(--muted);
-      font: 11px 'DM Mono', monospace;
-      letter-spacing: .5px;
-    }
-
-    footer a {
-      color: var(--text);
-    }
+    /* BACK TO HOME - PLAIN TEXT */
 
     .back-link {
-      display: inline-block;
+      display: inline;
       color: var(--text);
-      border: 1px solid var(--text);
-      padding: 9px 15px;
-      border-radius: 2px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
       font: 12px 'DM Mono', monospace;
-      transition: .2s ease;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: color .2s ease;
     }
 
-    .back-link:hover {
-      background: var(--text);
-      color: #FFFFFF;
+    .back-link:hover,
+    .back-link:focus-visible {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: none;
+      color: var(--accent);
     }
 
-    @media(max-width: 650px) {
+    /* SHARED FOOTER */
+
+    .site-footer {
+      width: 100%;
+      margin-top: 60px;
+      border-top: 1px solid var(--line-soft);
+      background: #FFFFFF;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 38px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      color: #555555;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .055em;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 650px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -233,305 +332,373 @@
       h2 {
         font-size: 22px;
       }
+
+      .header-inner {
+        min-height: 64px;
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .header-brand {
+        font-size: 13px;
+        gap: 3px;
+      }
+
+      .header-links {
+        gap: 14px;
+      }
+
+      .header-links a {
+        font-size: 11px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 16px;
+        gap: 12px;
+      }
+
+      .footer-note {
+        text-align: left;
+      }
     }
   </style>
 </head>
 
 <body>
-<main class="container">
 
-  <!-- HERO -->
-  <header class="hero">
+  <!-- SHARED SITE HEADER -->
 
-    <div class="eyebrow">
-      DISKARTE TECH PH / DIY PROJECTOR BUILD
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="header-brand">
+        <span class="brand-dark">DISKARTE</span>
+        <span class="brand-orange">TECH PH</span>
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a >DIY</a>
+        <a >Smartphone Projector</a>
+        <a >006</a>
+      </nav>
+
     </div>
-
-    <h1>
-      DIY SMARTPHONE<br>
-      <span>PROJECTOR.</span>
-    </h1>
-
-    <p>
-      An independently developed DIY projector built using
-      repurposed projector components, a salvaged smartphone
-      LCD panel, a custom optical arrangement, and a dedicated
-      cooling system.
-    </p>
-
-    <div class="tags">
-      <span class="tag">REPURPOSED HARDWARE</span>
-      <span class="tag">CUSTOM OPTICS</span>
-      <span class="tag">LED LIGHTING</span>
-      <span class="tag">THERMAL MANAGEMENT</span>
-      <span class="tag">INDEPENDENT PROJECT</span>
-    </div>
-
-    <img
-      class="project-image"
-      src="/diy-smartphone-projector-prototype.png"
-      alt="DIY Smartphone Projector Prototype">
-
-    <div class="caption">
-      ORIGINAL PROJECT PROTOTYPE
-    </div>
-
   </header>
 
+  <main class="container">
 
-  <!-- PROJECT OVERVIEW -->
-  <section>
+    <!-- HERO -->
 
-    <h2>01 / PROJECT OVERVIEW</h2>
+    <header class="hero">
 
-    <p>
-      This project explores the development of a DIY projection
-      system using repurposed components from an existing
-      projector and a salvaged smartphone LCD panel.
-    </p>
+      <div class="eyebrow">
+        DISKARTE TECH PH / DIY PROJECTOR BUILD
+      </div>
 
-    <p>
-      The physical build brings together a dedicated light
-      source, an LCD display assembly, custom optical components,
-      and a cooling arrangement to produce a projected image
-      on a viewing surface.
-    </p>
+      <h1>
+        DIY SMARTPHONE<br>
+        <span>PROJECTOR.</span>
+      </h1>
 
-    <div class="callout">
-      <strong>CORE IDEA</strong>
       <p>
-        Repurpose available hardware and combine it with
-        a custom optical and mechanical arrangement to
-        create a functional DIY projector.
+        An independently developed DIY projector built using
+        repurposed projector components, a salvaged smartphone
+        LCD panel, a custom optical arrangement, and a dedicated
+        cooling system.
       </p>
-    </div>
 
-  </section>
+      <div class="tags">
+        <span class="tag">REPURPOSED HARDWARE</span>
+        <span class="tag">CUSTOM OPTICS</span>
+        <span class="tag">LED LIGHTING</span>
+        <span class="tag">THERMAL MANAGEMENT</span>
+        <span class="tag">INDEPENDENT PROJECT</span>
+      </div>
 
+      <img
+        class="project-image"
+        src="/diy-smartphone-projector-prototype.png"
+        alt="DIY Smartphone Projector Prototype">
 
-  <!-- PROJECT MONTAGE -->
-  <section>
+      <div class="caption">
+        ORIGINAL PROJECT PROTOTYPE
+      </div>
 
-    <h2>02 / PROJECT MONTAGE</h2>
-
-    <p>
-      A visual walkthrough of the DIY smartphone projector
-      prototype, showcasing the physical build, optical setup,
-      and sample projected output.
-    </p>
-
-    <div class="video-container">
-      <iframe
-        src="https://www.youtube.com/embed/YZ_fIEbnM9c"
-        title="DIY Smartphone Projector - Project Montage"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    </div>
-
-    <div class="caption">
-      DIY SMARTPHONE PROJECTOR / SAMPLE VIDEO MONTAGE
-    </div>
-
-  </section>
+    </header>
 
 
-  <!-- HARDWARE -->
-  <section>
+    <!-- PROJECT OVERVIEW -->
 
-    <h2>03 / HARDWARE FRAMEWORK</h2>
+    <section>
 
-    <div class="grid">
+      <h2>01 / PROJECT OVERVIEW</h2>
 
-      <div class="card">
-        <h3>Salvaged LCD Panel</h3>
+      <p>
+        This project explores the development of a DIY projection
+        system using repurposed components from an existing
+        projector and a salvaged smartphone LCD panel.
+      </p>
 
+      <p>
+        The physical build brings together a dedicated light
+        source, an LCD display assembly, custom optical components,
+        and a cooling arrangement to produce a projected image
+        on a viewing surface.
+      </p>
+
+      <div class="callout">
+        <strong>CORE IDEA</strong>
         <p>
-          A compact LCD panel recovered from an older
-          Android smartphone serves as the image display
-          component of the projector.
+          Repurpose available hardware and combine it with
+          a custom optical and mechanical arrangement to
+          create a functional DIY projector.
         </p>
       </div>
 
-      <div class="card">
-        <h3>LED Light Source</h3>
+    </section>
 
+
+    <!-- PROJECT MONTAGE -->
+
+    <section>
+
+      <h2>02 / PROJECT MONTAGE</h2>
+
+      <p>
+        A visual walkthrough of the DIY smartphone projector
+        prototype, showcasing the physical build, optical setup,
+        and sample projected output.
+      </p>
+
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/YZ_fIEbnM9c"
+          title="DIY Smartphone Projector - Project Montage"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="caption">
+        DIY SMARTPHONE PROJECTOR / SAMPLE VIDEO MONTAGE
+      </div>
+
+    </section>
+
+
+    <!-- HARDWARE -->
+
+    <section>
+
+      <h2>03 / HARDWARE FRAMEWORK</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Salvaged LCD Panel</h3>
+
+          <p>
+            A compact LCD panel recovered from an older
+            Android smartphone serves as the image display
+            component of the projector.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>LED Light Source</h3>
+
+          <p>
+            A repurposed projector LED provides the illumination
+            needed for the LCD display assembly and optical system.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Power and Control</h3>
+
+          <p>
+            Repurposed projector electronics form part of the
+            power and control arrangement for the lighting
+            and cooling components.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Physical Integration</h3>
+
+          <p>
+            The main components are brought together into
+            a practical projector assembly designed around
+            the available hardware.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- OPTICAL ALIGNMENT -->
+
+    <section>
+
+      <h2>04 / OPTICAL ALIGNMENT</h2>
+
+      <p>
+        The optical assembly uses multiple Fresnel lens elements
+        arranged to manage light distribution and direct the
+        projected image toward the viewing surface.
+      </p>
+
+      <p>
+        A separate field lens and projection lens arrangement
+        completes the optical path, with attention given to
+        image framing, focus, and edge clarity.
+      </p>
+
+      <div class="callout">
+        <strong>OPTICAL DESIGN</strong>
         <p>
-          A repurposed projector LED provides the illumination
-          needed for the LCD display assembly and optical system.
+          The custom optical arrangement is intended to improve
+          light distribution and produce a more consistent
+          projected image across the viewing area.
         </p>
       </div>
 
-      <div class="card">
-        <h3>Power and Control</h3>
+    </section>
 
-        <p>
-          Repurposed projector electronics form part of the
-          power and control arrangement for the lighting
-          and cooling components.
-        </p>
+
+    <!-- THERMAL MANAGEMENT -->
+
+    <section>
+
+      <h2>05 / THERMAL MANAGEMENT</h2>
+
+      <p>
+        The physical build incorporates a dual-stage cooling
+        arrangement to support airflow around the projector's
+        internal components.
+      </p>
+
+      <p>
+        The cooling system is part of the overall hardware
+        design, helping manage heat produced during projector
+        operation.
+      </p>
+
+    </section>
+
+
+    <!-- PROJECT PERFORMANCE -->
+
+    <section>
+
+      <h2>06 / PROJECTION OUTPUT</h2>
+
+      <p>
+        The completed prototype is designed to project a
+        large-format image onto a matte viewing surface.
+        Its optical arrangement focuses on image framing,
+        focus, and edge-to-edge clarity.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Image Clarity</h3>
+
+          <p>
+            The optical setup is designed to maintain
+            clear image details and consistent projection
+            across the visible frame.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Projection Area</h3>
+
+          <p>
+            The prototype is intended for a large projected
+            viewing area, depending on the projection distance
+            and surrounding lighting conditions.
+          </p>
+        </div>
+
       </div>
 
+    </section>
+
+
+    <!-- DEVELOPMENT NOTES -->
+
+    <section>
+
+      <h2>07 / PROJECT DOCUMENTATION</h2>
+
       <div class="card">
-        <h3>Physical Integration</h3>
+
+        <h3>Hardware Repurposing</h3>
 
         <p>
-          The main components are brought together into
-          a practical projector assembly designed around
-          the available hardware.
+          Recovered and repurposed components were used
+          as the foundation of the projector build.
         </p>
+
+        <h3>Optical Assembly</h3>
+
+        <p>
+          Custom optical components were integrated
+          to direct and focus the projected image.
+        </p>
+
+        <h3>Cooling Integration</h3>
+
+        <p>
+          A dedicated airflow arrangement was included
+          as part of the physical assembly.
+        </p>
+
+        <h3>Prototype Testing</h3>
+
+        <p>
+          The prototype was documented through its
+          physical construction and projected output.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- BACK TO HOME -->
+
+    <p style="margin-top:30px; text-align:center;">
+      <a href="index.html" class="back-link">BACK TO HOME</a>
+    </p>
+
+  </main>
+
+  <!-- SHARED SITE FOOTER -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <span class="brand-dark">DISKARTE</span>
+        <span class="brand-orange">TECH PH</span>
+      </div>
+
+      <div class="footer-note">
+        OLD DEVICES. NEW POSSIBILITIES.<br>
+        © 2026 DISKARTE TECH PH
       </div>
 
     </div>
-
-  </section>
-
-
-  <!-- OPTICAL ALIGNMENT -->
-  <section>
-
-    <h2>04 / OPTICAL ALIGNMENT</h2>
-
-    <p>
-      The optical assembly uses multiple Fresnel lens elements
-      arranged to manage light distribution and direct the
-      projected image toward the viewing surface.
-    </p>
-
-    <p>
-      A separate field lens and projection lens arrangement
-      completes the optical path, with attention given to
-      image framing, focus, and edge clarity.
-    </p>
-
-    <div class="callout">
-      <strong>OPTICAL DESIGN</strong>
-      <p>
-        The custom optical arrangement is intended to improve
-        light distribution and produce a more consistent
-        projected image across the viewing area.
-      </p>
-    </div>
-
-  </section>
-
-
-  <!-- THERMAL MANAGEMENT -->
-  <section>
-
-    <h2>05 / THERMAL MANAGEMENT</h2>
-
-    <p>
-      The physical build incorporates a dual-stage cooling
-      arrangement to support airflow around the projector's
-      internal components.
-    </p>
-
-    <p>
-      The cooling system is part of the overall hardware
-      design, helping manage heat produced during projector
-      operation.
-    </p>
-
-  </section>
-
-
-  <!-- PROJECT PERFORMANCE -->
-  <section>
-
-    <h2>06 / PROJECTION OUTPUT</h2>
-
-    <p>
-      The completed prototype is designed to project a
-      large-format image onto a matte viewing surface.
-      Its optical arrangement focuses on image framing,
-      focus, and edge-to-edge clarity.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <h3>Image Clarity</h3>
-
-        <p>
-          The optical setup is designed to maintain
-          clear image details and consistent projection
-          across the visible frame.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Projection Area</h3>
-
-        <p>
-          The prototype is intended for a large projected
-          viewing area, depending on the projection distance
-          and surrounding lighting conditions.
-        </p>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- DEVELOPMENT NOTES -->
-  <section>
-
-    <h2>07 / PROJECT DOCUMENTATION</h2>
-
-    <div class="card">
-
-      <h3>Hardware Repurposing</h3>
-
-      <p>
-        Recovered and repurposed components were used
-        as the foundation of the projector build.
-      </p>
-
-      <h3>Optical Assembly</h3>
-
-      <p>
-        Custom optical components were integrated
-        to direct and focus the projected image.
-      </p>
-
-      <h3>Cooling Integration</h3>
-
-      <p>
-        A dedicated airflow arrangement was included
-        as part of the physical assembly.
-      </p>
-
-      <h3>Prototype Testing</h3>
-
-      <p>
-        The prototype was documented through its
-        physical construction and projected output.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- BACK TO HOME -->
-  <p style="margin-top:30px; text-align:center;">
-    <a href="index.html" class="back-link">BACK TO HOME</a>
-  </p>
-
-
-  <!-- FOOTER -->
-  <footer>
-
-    DISKARTE TECH PH<br>
-    OLD DEVICES. NEW POSSIBILITIES.<br><br>
-    © 2026 DISKARTE TECH PH
-
   </footer>
 
-</main>
 </body>
 </html>
