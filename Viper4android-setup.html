@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Audio DSP Optimization - ViPER4Android Anti-Karaoke configuration and audio processing documentation by DISKARTE TECH PH.">
+  <title>Audio DSP Optimization - DISKARTE TECH PH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --panel: #FFFFFF;
+      --line: #D4D4D4;
+      --line-soft: #E5E5E5;
+      --text: #111111;
+      --muted: #555555;
+      --accent: #FF4F00;
+      --soft: #F5F5F5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    a:hover {
+      color: var(--text);
+    }
+
+    /* SHARED HEADER */
+
+    .site-header {
+      width: 100%;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.2;
+    }
+
+    .brand-dark {
+      color: #111111;
+    }
+
+    .brand-orange {
+      color: #FF4F00;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .header-links a {
+      color: #111111;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .2s ease;
+    }
+
+    .header-links a:hover {
+      color: #FF4F00;
+    }
+
+    /* MAIN CONTENT */
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 22px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 7vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--text);
+    }
+
+    h1 span {
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 25px;
+      margin-top: 45px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      color: var(--text);
+    }
+
+    h3 {
+      color: var(--text);
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 35px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 5px 11px;
+      border-radius: 2px;
+      color: var(--muted);
+      font: 11px 'DM Mono', monospace;
+    }
+
+    .project-image {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      margin-top: 20px;
+      display: block;
+      background: var(--soft);
+    }
+
+    .caption {
+      color: var(--muted);
+      font: 11px 'DM Mono', monospace;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px;
+      border-radius: 2px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--soft);
+      padding: 18px;
+      margin: 25px 0;
+    }
+
+    .callout strong {
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .callout p {
+      margin-bottom: 0;
+    }
+
+    .code {
+      background: var(--soft);
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      font-family: 'DM Mono', monospace;
+      overflow-wrap: anywhere;
+    }
+
+    /* DSP SETTINGS */
+
+    .settings-list {
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 14px 17px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .setting-row:last-child {
+      border-bottom: 0;
+    }
+
+    .setting-name {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .setting-detail {
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .status {
+      color: #188A35;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .status.off {
+      color: #777777;
+    }
+
+    .eq-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+    }
+
+    .eq-table th,
+    .eq-table td {
+      border: 1px solid var(--line);
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .eq-table th {
+      background: var(--soft);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .eq-table td {
+      color: var(--muted);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* BACK TO HOME */
+
+    .back-link {
+      display: inline;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      font: 12px 'DM Mono', monospace;
+      letter-spacing: .04em;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: none;
+      color: var(--accent);
+    }
+
+    /* SHARED FOOTER */
+
+    .site-footer {
+      width: 100%;
+      margin-top: 60px;
+      border-top: 1px solid var(--line-soft);
+      background: #FFFFFF;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 38px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      color: #555555;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: .055em;
+      line-height: 1.9;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 22px 16px;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .header-inner {
+        min-height: 64px;
+        padding: 0 16px;
+        gap: 12px;
+      }
+
+      .header-brand {
+        font-size: 13px;
+        gap: 3px;
+      }
+
+      .header-links {
+        gap: 14px;
+      }
+
+      .header-links a {
+        font-size: 11px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 16px;
+        gap: 12px;
+      }
+
+      .footer-note {
+        text-align: left;
+      }
+
+      .setting-row {
+        gap: 10px;
+        padding: 13px 12px;
+      }
+
+      .setting-name {
+        font-size: 13px;
+      }
+
+      .setting-detail {
+        font-size: 10px;
+      }
+
+      .eq-table {
+        font-size: 10px;
+      }
+
+      .eq-table th,
+      .eq-table td {
+        padding: 8px 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SHARED SITE HEADER -->
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="header-brand">
+        <span class="brand-dark">DISKARTE</span>
+        <span class="brand-orange">TECH PH</span>
+      </a>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a href="#dsp">AUDIO DSP</a>
+        <a href="#configuration">008</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO -->
+
+    <header class="hero">
+
+      <div class="eyebrow">
+        DISKARTE TECH PH / AUDIO PROCESSING
+      </div>
+
+      <h1>
+        AUDIO DSP<br>
+        <span>OPTIMIZATION.</span>
+      </h1>
+
+      <p>
+        An audio processing experiment focused on ViPER4Android FX,
+        stereo vocal reduction, frequency shaping, and sound
+        enhancement through a customized DSP configuration.
+      </p>
+
+      <div class="tags">
+        <span class="tag">AUDIO DSP</span>
+        <span class="tag">VIPER4ANDROID FX</span>
+        <span class="tag">ANTI-KARAOKE</span>
+        <span class="tag">FIR EQUALIZER</span>
+        <span class="tag">AUDIO EXPERIMENT</span>
+      </div>
+
+      <div class="callout">
+        <strong>PROJECT 008</strong>
+        <p>
+          ViPER4Android Anti-Karaoke is an experimental audio
+          configuration exploring vocal reduction and playback
+          processing using available DSP modules.
+        </p>
+      </div>
+
+      <div class="caption">
+        AUDIO DSP OPTIMIZATION / CONFIGURATION DOCUMENTATION
+      </div>
+
+    </header>
+
+
+    <!-- PROJECT OVERVIEW -->
+
+    <section id="dsp">
+
+      <h2>01 / PROJECT OVERVIEW</h2>
+
+      <p>
+        This project documents an audio processing setup using
+        ViPER4Android FX. The configuration combines selected
+        DSP modules to explore a different listening experience
+        through frequency adjustment, stereo processing,
+        bass enhancement, and clarity control.
+      </p>
+
+      <p>
+        The Anti-Karaoke concept focuses on reducing the prominence
+        of centered vocals in stereo recordings while retaining
+        as much of the surrounding instrumental sound as possible.
+      </p>
+
+      <div class="callout">
+        <strong>CORE IDEA</strong>
+        <p>
+          Experiment with stereo processing and frequency shaping
+          to create a playback profile that places greater emphasis
+          on instrumental elements.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- DSP FRAMEWORK -->
+
+    <section>
+
+      <h2>02 / DSP PROCESSING FRAMEWORK</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Master Limiter</h3>
+          <p>
+            Controls output peaks and helps keep the processed
+            signal within the selected output threshold.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Spectrum Extension</h3>
+          <p>
+            Adds a spectrum-processing stage with an adjustable
+            strength setting.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>FIR Equalizer</h3>
+          <p>
+            Provides frequency-specific adjustment across
+            multiple audio bands.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Convolver</h3>
+          <p>
+            Uses an impulse response to apply a selected
+            acoustic processing character to playback.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Dynamic System</h3>
+          <p>
+            Provides a device-oriented dynamic processing
+            profile with adjustable bass strength.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>ViPER Clarity</h3>
+          <p>
+            Adds a separate clarity-processing stage with
+            a selectable mode and gain setting.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MASTER LIMITER -->
+
+    <section id="configuration">
+
+      <h2>03 / MASTER LIMITER CONFIGURATION</h2>
+
+      <p>
+        The master limiter is enabled in the documented setup.
+        Output gain and stereo pan remain at their neutral positions,
+        while the threshold is set below the maximum output level.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Master limiter</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Output gain</span>
+          <span class="setting-detail">0.0 dB</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Output pan</span>
+          <span class="setting-detail">50 : 50</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Threshold limit</span>
+          <span class="setting-detail">-1.0 dB</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Playback gain control</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">FET compressor</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER-DDC</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SPECTRUM EXTENSION -->
+
+    <section>
+
+      <h2>04 / SPECTRUM EXTENSION</h2>
+
+      <p>
+        Spectrum extension is enabled with a low strength setting
+        in the documented configuration.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Spectrum extension</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Strength</span>
+          <span class="setting-detail">20%</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FIR EQUALIZER -->
+
+    <section>
+
+      <h2>05 / FIR EQUALIZER</h2>
+
+      <p>
+        The FIR equalizer uses a ten-band frequency layout.
+        The values below document the curve shown in the
+        configuration screenshots.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">FIR equalizer</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+      </div>
+
+      <table class="eq-table">
+        <thead>
+          <tr>
+            <th>Frequency</th>
+            <th>31</th>
+            <th>63</th>
+            <th>125</th>
+            <th>250</th>
+            <th>500</th>
+            <th>1k</th>
+            <th>2k</th>
+            <th>4k</th>
+            <th>8k</th>
+            <th>16k</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Gain (dB)</th>
+            <td>+3.5</td>
+            <td>+2.5</td>
+            <td>+0.5</td>
+            <td>-1.0</td>
+            <td>0.0</td>
+            <td>+1.0</td>
+            <td>+2.5</td>
+            <td>+3.0</td>
+            <td>+2.5</td>
+            <td>+4.0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        Equalizer values are transcribed from the supplied
+        screenshots and may need adjustment depending on
+        the device, headphones, and source recording.
+      </p>
+
+    </section>
+
+
+    <!-- CONVOLVER -->
+
+    <section>
+
+      <h2>06 / CONVOLVER CONFIGURATION</h2>
+
+      <p>
+        The Convolver module is enabled and uses a selected
+        impulse response as part of the audio processing chain.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Convolver</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Impulse response</span>
+          <span class="setting-detail">Tracks DeEssed Master 1 (1)</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Cross channel</span>
+          <span class="setting-detail">30%</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DYNAMIC SYSTEM -->
+
+    <section>
+
+      <h2>07 / DYNAMIC SYSTEM</h2>
+
+      <p>
+        The Dynamic System module is enabled with a headphone-oriented
+        device profile and a moderate bass strength setting.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Dynamic system</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Device type</span>
+          <span class="setting-detail">High-end headphone (v2)</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Dynamic bass strength</span>
+          <span class="setting-detail">15%</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- VIPER BASS -->
+
+    <section>
+
+      <h2>08 / VIPER BASS</h2>
+
+      <p>
+        ViPER Bass is enabled using Natural Bass mode.
+        The documented settings use a 60 Hz bass frequency
+        and a 3.5 dB gain value.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER Bass</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass mode</span>
+          <span class="setting-detail">Natural Bass</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass frequency</span>
+          <span class="setting-detail">60 Hz</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass gain</span>
+          <span class="setting-detail">3.5 dB</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- VIPER CLARITY -->
+
+    <section>
+
+      <h2>09 / VIPER CLARITY</h2>
+
+      <p>
+        ViPER Clarity is enabled with Natural mode and
+        a documented gain setting of 3.5 dB.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER Clarity</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Clarity mode</span>
+          <span class="setting-detail">Natural</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Clarity gain</span>
+          <span class="setting-detail">3.5 dB</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ANTI-KARAOKE -->
+
+    <section>
+
+      <h2>10 / ANTI-KARAOKE EXPERIMENT</h2>
+
+      <p>
+        The Anti-Karaoke concept explores reducing centered
+        vocal content in stereo music. Some recordings place
+        lead vocals near the center of the stereo image, while
+        other instruments and effects occupy different stereo
+        positions.
+      </p>
+
+      <p>
+        Stereo vocal-reduction methods may use differences
+        between left and right channels to reduce some
+        center-panned material. The result depends heavily
+        on the original mix and mastering.
+      </p>
+
+      <div class="callout">
+        <strong>IMPORTANT LIMITATION</strong>
+        <p>
+          Anti-Karaoke processing does not guarantee complete
+          vocal removal. Centered instruments, bass, and other
+          shared stereo information can also be affected.
+          Results vary from track to track.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- OTHER MODULES -->
+
+    <section>
+
+      <h2>11 / ADDITIONAL DSP MODULES</h2>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Field surround</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Differential surround</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Headphone surround +</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Reverberation</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Tube simulator (6N1J)</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Auditory system protection</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">AnalogX</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DOCUMENTATION -->
+
+    <section>
+
+      <h2>12 / PROJECT DOCUMENTATION</h2>
+
+      <div class="card">
+
+        <h3>DSP Configuration</h3>
+
+        <p>
+          The selected ViPER4Android FX modules and their
+          settings are documented as part of the audio
+          optimization experiment.
+        </p>
+
+        <h3>Frequency Adjustment</h3>
+
+        <p>
+          The FIR equalizer provides a frequency curve
+          intended to shape the overall playback character.
+        </p>
+
+        <h3>Stereo Processing</h3>
+
+        <p>
+          The Anti-Karaoke concept explores stereo-channel
+          differences to reduce some centered vocal content.
+        </p>
+
+        <h3>Listening Evaluation</h3>
+
+        <p>
+          Final results depend on the source audio, playback
+          device, headphones, and individual listening conditions.
+        </p>
+
+      </div>
+
+      <div class="callout">
+        <strong>LISTENING NOTE</strong>
+        <p>
+          Start at a comfortable, low playback level when
+          testing DSP changes. Recheck output gain and limiter
+          behavior after changing equalizer or enhancement settings.
+        </p>
+      </div>
+
+    </section>
+
+
+    <!-- BACK TO HOME -->
+
+    <p style="margin-top:30px; text-align:center;">
+      <a href="index.html" class="back-link">BACK TO HOME</a>
+    </p>
+
+  </main>
+
+  <!-- SHARED SITE FOOTER -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <span class="brand-dark">DISKARTE</span>
+        <span class="brand-orange">TECH PH</span>
+      </div>
+
+      <div class="footer-note">
+        INDEPENDENT DEVELOPMENT · AUDIO DSP EXPERIMENTS<br>
+        © 2026 DISKARTE TECH PH
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
