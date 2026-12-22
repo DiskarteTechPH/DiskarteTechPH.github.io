@@ -496,9 +496,9 @@ footer {
     </a>
 
     <nav class="nav-links">
-      <a ="">DIY</a>
-      <a ="">TECH PROJECT</a>
-      <a ="">007</a>
+      <a href="#">DIY</a>
+      <a href="#">TECH PROJECT</a>
+      <a href="#">007</a>
     </nav>
 
   </div>
@@ -582,7 +582,7 @@ footer {
       <div class="card">
         <h3>Python Server</h3>
         <p>
-          Si Python ang magse-serve ng website at files sa local
+          Python ang magse-serve ng website at files sa local
           network gamit ang HTTP.
         </p>
       </div>
@@ -696,12 +696,6 @@ footer {
 
     </div>
 
-    <div class="note">
-      <strong>TIP:</strong>
-      Hintaying matapos ang installation bago magpatuloy
-      sa susunod na steps.
-    </div>
-
   </section>
 
   <!-- FOLDER -->
@@ -719,7 +713,7 @@ footer {
       <h3>Create Main Folder</h3>
 
       <p>
-        Gagawa tayo ng main folder na tatawaging wifihub.
+        Gagawa tayo ng wifihub folder at files subfolder sa loob nito.
       </p>
 
       <pre>mkdir -p ~/wifihub/files</pre>
@@ -857,8 +851,7 @@ CTRL + X</pre>
 
     <div class="note">
       <strong>REMINDER:</strong>
-      Dapat eksaktong magkapareho ang filename sa HTML link
-      at sa aktuwal na file sa folder.
+      Case-sensitive sa Termux ang filename, kaya dapat eksaktong tugma sa HTML link.
     </div>
 
   </section>
@@ -878,12 +871,10 @@ CTRL + X</pre>
       <h3>Start the Server</h3>
 
       <p>
-        Siguraduhing nasa wifihub directory ka bago
-        patakbuhin ang command.
+        Patakbuhin ang command para simulan ang local web server.
       </p>
 
-      <pre>cd ~/wifihub
-python -m http.server 8080 --directory ~/wifihub</pre>
+      <pre>cd ~/wifihub && python -m http.server 8080</pre>
 
     </div>
 
@@ -980,12 +971,6 @@ python -m http.server 8080 --directory ~/wifihub</pre>
 
     </div>
 
-    <div class="note">
-      <strong>EXPECTED RESULT:</strong>
-      Lalabas ang Media Hub website kung parehong connected
-      sa network ang devices at tumatakbo ang server.
-    </div>
-
     <div class="note warning">
       <strong>COMPATIBILITY NOTE:</strong>
       Hindi lahat ng lumang browser ay kayang mag-play ng
@@ -1052,8 +1037,7 @@ python -m http.server 8080 --directory ~/wifihub</pre>
         kailangan itong patakbuhin ulit.
       </p>
 
-      <pre>cd ~/wifihub
-python -m http.server 8080 --directory ~/wifihub</pre>
+      <pre>cd ~/wifihub && python -m http.server 8080</pre>
 
     </div>
 
@@ -1069,10 +1053,7 @@ python -m http.server 8080 --directory ~/wifihub</pre>
     </div>
 
     <p class="intro">
-      Sa proyektong ito, ginamit natin ang isang Android phone
-      bilang local media server. Sa tulong ng Termux at Python,
-      nakagawa tayo ng simpleng website na maaaring buksan
-      mula sa ibang device sa parehong Wi-Fi network.
+      Naka-host na sa Android phone ang sarili mong media hub gamit ang Termux at Python, at mabubuksan sa ibang device sa parehong Wi-Fi.
     </p>
 
     <div class="card-grid">
@@ -1097,8 +1078,7 @@ python -m http.server 8080 --directory ~/wifihub</pre>
 
     <div class="note">
       <strong>PROJECT BY DISKARTE TECH PH</strong><br>
-      DIY technology, practical experiments and creative
-      ways to make use of available devices.
+      Praktikal na setup gamit ang mga lumang device na nasa bahay lang.
     </div>
 
   </section>
@@ -1119,7 +1099,6 @@ python -m http.server 8080 --directory ~/wifihub</pre>
     </div>
 
     <div class="footer-note">
-      INDEPENDENT DEVELOPMENT · REAL HARDWARE EXPERIMENTS<br>
       © 2026 DISKARTE TECH PH
     </div>
 
