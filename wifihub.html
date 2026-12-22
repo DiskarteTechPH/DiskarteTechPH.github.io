@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>DISKARTE TECH PH — Wi-Fi Media Hub Tutorial</title>
+<title>DISKARTE TECH PH - Wi-Fi Media Hub Tutorial</title>
 
 <meta name="description" content="DISKARTE TECH PH DIY tutorial: Build a personal Wi-Fi Media Hub using Android, Termux, Python and a Wi-Fi extender.">
 
@@ -522,9 +523,7 @@ footer {
     </h1>
 
     <p class="hero-description">
-      Build your own personal media server using an Android phone,
-      Termux and Python. Access your music, videos and documents
-      through another device connected to the same Wi-Fi network.
+      Gawing local media server ang Android phone gamit ang Termux at Python. Pwedeng buksan ang music, videos, at documents gamit ang ibang device basta connected sa parehong Wi-Fi.
     </p>
 
     <div class="meta">
@@ -563,10 +562,7 @@ footer {
     </div>
 
     <p class="intro">
-      Ang Wi-Fi Media Hub ay isang simpleng local website na
-      naka-host mismo sa Android phone. Gagamit tayo ng Python
-      HTTP server para ma-access ang files gamit ang ibang device
-      na nakakonekta sa parehong local network.
+      Simple lang ang setup: Android phone ang host, tapos Python ang magse-serve ng website at files. Basta connected sa parehong Wi-Fi ang ibang device, pwede nilang buksan ang media hub gamit ang local IP address ng phone.
     </p>
 
     <div class="card-grid">
@@ -574,32 +570,28 @@ footer {
       <div class="card">
         <h3>Android Host</h3>
         <p>
-          Ang Samsung Galaxy Note 3 ang magsisilbing host device
-          kung saan naka-save ang website at media files.
+          Samsung Galaxy Note 3 ang ginagamit na host. Dito naka-save ang website at media files.
         </p>
       </div>
 
       <div class="card">
         <h3>Python Server</h3>
         <p>
-          Python ang magse-serve ng website at files sa local
-          network gamit ang HTTP.
+          Python ang magse-serve ng website at files sa local network gamit ang HTTP.
         </p>
       </div>
 
       <div class="card">
         <h3>Wi-Fi Network</h3>
         <p>
-          Gagamit ng Xiaomi Wi-Fi Extender para makakonekta
-          ang host at client devices sa parehong network.
+          Xiaomi Wi-Fi Extender ang gamit para makakonekta ang host at client devices sa parehong network.
         </p>
       </div>
 
       <div class="card">
         <h3>Client Device</h3>
         <p>
-          Maaaring gumamit ng compatible browser sa iPhone,
-          Android phone, tablet o computer.
+          Pwedeng gumamit ng browser sa iPhone, Android phone, tablet, o computer para buksan ang media hub.
         </p>
       </div>
 
@@ -607,8 +599,7 @@ footer {
 
     <div class="note">
       <strong>IMPORTANT:</strong>
-      Local network project ito. Hindi kailangan ng public hosting
-      para ma-access ang website sa parehong Wi-Fi network.
+      Local network lang ang setup na ito. Hindi kailangan ng public hosting para ma-access ang website ng devices na nasa parehong Wi-Fi.
     </div>
 
   </section>
@@ -627,32 +618,28 @@ footer {
       <div class="card">
         <h3>01. Android Phone</h3>
         <p>
-          Samsung Galaxy Note 3 o compatible Android device
-          na kayang magpatakbo ng Termux.
+          Samsung Galaxy Note 3 o ibang compatible Android phone na kayang magpatakbo ng Termux.
         </p>
       </div>
 
       <div class="card">
         <h3>02. Termux</h3>
         <p>
-          Terminal application para makapag-install at
-          makapagpatakbo ng Python.
+          Terminal app na gagamitin para mag-install at magpatakbo ng Python.
         </p>
       </div>
 
       <div class="card">
         <h3>03. Wi-Fi Extender</h3>
         <p>
-          Xiaomi Wi-Fi Extender o router na nagbibigay
-          ng local network connection.
+          Xiaomi Wi-Fi Extender o router para magkaroon ng local network connection.
         </p>
       </div>
 
       <div class="card">
         <h3>04. Client Device</h3>
         <p>
-          iPhone, Android phone o computer na may
-          compatible web browser.
+          iPhone, Android phone, o computer na may compatible web browser.
         </p>
       </div>
 
@@ -675,8 +662,7 @@ footer {
       <h3>Update Termux Packages</h3>
 
       <p>
-        Buksan ang Termux at i-update muna ang package list
-        at installed packages.
+        Buksan ang Termux. I-update muna ang package list at installed packages.
       </p>
 
       <pre>pkg update && pkg upgrade -y</pre>
@@ -689,7 +675,7 @@ footer {
       <h3>Install Python</h3>
 
       <p>
-        I-install ang Python na gagamitin para sa local web server.
+        I-install ang Python. Ito ang gagamitin para patakbuhin ang local web server.
       </p>
 
       <pre>pkg install python -y</pre>
@@ -713,7 +699,7 @@ footer {
       <h3>Create Main Folder</h3>
 
       <p>
-        Gagawa tayo ng wifihub folder at files subfolder sa loob nito.
+        Gumawa ng wifihub folder at files subfolder sa loob nito.
       </p>
 
       <pre>mkdir -p ~/wifihub/files</pre>
@@ -725,14 +711,17 @@ footer {
       <div class="step-number">STEP 02</div>
       <h3>Enter Project Directory</h3>
 
+      <p>
+        Pumasok sa wifihub folder bago gumawa ng website files.
+      </p>
+
       <pre>cd ~/wifihub</pre>
 
     </div>
 
     <div class="note">
       <strong>FOLDER LOCATION:</strong>
-      Ang project ay nasa Termux home directory,
-      hindi sa Android system root folder.
+      Nasa Termux home directory ang project, hindi sa Android system root folder.
     </div>
 
   </section>
@@ -765,9 +754,7 @@ footer {
       <h3>Insert Your Website Code</h3>
 
       <p>
-        Ilagay ang HTML code ng iyong Media Hub website.
-        Maaari mong gamitin ang sariling design, navigation,
-        music player, video player at document links.
+        I-paste ang HTML code ng Media Hub. Pwede mong ilagay ang sariling design, navigation, music player, video player, at document links.
       </p>
 
     </div>
@@ -778,7 +765,7 @@ footer {
       <h3>Save the File</h3>
 
       <p>
-        Sa nano editor, gamitin ang sumusunod:
+        Sa nano editor, pindutin ang mga sumusunod:
       </p>
 
       <pre>CTRL + O
@@ -804,9 +791,7 @@ CTRL + X</pre>
     </div>
 
     <p class="intro">
-      Ilagay ang mga media file sa loob ng files folder.
-      Panatilihing tama ang filename at extension para
-      tumugma sa links na nasa HTML.
+      Ilagay ang media files sa files folder. Siguraduhing tugma ang filename at extension sa links na nasa HTML.
     </p>
 
     <div class="resource">
@@ -827,7 +812,7 @@ CTRL + X</pre>
 
     <div class="resource">
       <div>
-        <strong>reviewer.pdf</strong><br>
+        <strong>notes.pdf</strong><br>
         <span>Document file</span>
       </div>
       <div class="file-label">PDF</div>
@@ -845,13 +830,13 @@ CTRL + X</pre>
 └── files/
     ├── music.mp3
     ├── sample-video.mp4
-    └── reviewer.pdf</pre>
+    └── notes.pdf</pre>
 
     </div>
 
     <div class="note">
       <strong>REMINDER:</strong>
-      Case-sensitive sa Termux ang filename, kaya dapat eksaktong tugma sa HTML link.
+      Case-sensitive ang filenames sa Termux. Dapat eksaktong pareho ang pangalan sa HTML link.
     </div>
 
   </section>
@@ -871,7 +856,7 @@ CTRL + X</pre>
       <h3>Start the Server</h3>
 
       <p>
-        Patakbuhin ang command para simulan ang local web server.
+        Patakbuhin ang command na ito para simulan ang local web server.
       </p>
 
       <pre>cd ~/wifihub && python -m http.server 8080</pre>
@@ -884,7 +869,7 @@ CTRL + X</pre>
       <h3>Check the Server Message</h3>
 
       <p>
-        Kapag gumagana na, makikita ang ganitong message:
+        Kapag tumatakbo na ang server, ganito ang makikita sa Termux:
       </p>
 
       <pre>Serving HTTP on 0.0.0.0 port 8080</pre>
@@ -897,12 +882,11 @@ CTRL + X</pre>
       <h3>Find Your Android Local IP</h3>
 
       <p>
-        Tingnan ang Wi-Fi network details ng Android phone
-        para malaman ang local IP address nito.
+        Buksan ang Wi-Fi settings ng Android phone at tingnan ang network details para makita ang local IP address.
       </p>
 
       <p>
-        Halimbawa ng local address:
+        Halimbawa:
       </p>
 
       <pre>192.168.1.17</pre>
@@ -911,9 +895,7 @@ CTRL + X</pre>
 
     <div class="note">
       <strong>SERVER ADDRESS:</strong>
-      Palitan ang example IP ng aktuwal na IP address
-      ng iyong Android phone.
-      Gamitin ang port 8080.
+      Palitan ang example IP ng totoong IP address ng Android phone. Gamitin ang port 8080.
     </div>
 
   </section>
@@ -933,8 +915,7 @@ CTRL + X</pre>
       <h3>Connect to the Same Wi-Fi</h3>
 
       <p>
-        Ikonekta ang iPhone sa parehong Wi-Fi network
-        na ginagamit ng Android host device.
+        Ikonekta ang iPhone sa parehong Wi-Fi network na gamit ng Android host.
       </p>
 
     </div>
@@ -945,9 +926,7 @@ CTRL + X</pre>
       <h3>Open a Compatible Browser</h3>
 
       <p>
-        Buksan ang browser na available sa iyong device.
-        Sa setup na ito, ginamit ang iDNS mini-browser
-        para ma-access ang local website.
+        Buksan ang browser sa iPhone. Sa setup na ito, iDNS mini-browser ang ginamit para ma-access ang local website.
       </p>
 
     </div>
@@ -958,24 +937,20 @@ CTRL + X</pre>
       <h3>Enter the Local Website Address</h3>
 
       <p>
-        I-type ang local IP address ng Android host
-        kasama ang port number.
+        I-type ang local IP address ng Android host kasama ang port number.
       </p>
 
       <pre>http://192.168.1.17:8080</pre>
 
       <p>
-        Palitan ang 192.168.1.17 kung iba ang IP address
-        ng iyong Android phone.
+        Kung iba ang IP address ng Android phone, palitan din ang nasa example.
       </p>
 
     </div>
 
     <div class="note warning">
       <strong>COMPATIBILITY NOTE:</strong>
-      Hindi lahat ng lumang browser ay kayang mag-play ng
-      lahat ng MP4 codec. Kung hindi gumana ang video,
-      maaaring browser o video format compatibility ang dahilan.
+      Hindi lahat ng lumang browser ay kayang mag-play ng lahat ng MP4 codec. Kung ayaw mag-play ng video, posibleng browser o video format compatibility ang problema.
     </div>
 
   </section>
@@ -996,8 +971,8 @@ CTRL + X</pre>
       <p>
         • Tingnan kung tumatakbo pa ang Python server.<br>
         • I-check kung tama ang local IP address.<br>
-        • Siguraduhing parehong network ang ginagamit ng devices.<br>
-        • Tiyaking tama ang port number na 8080.
+        • Siguraduhing parehong network ang gamit ng devices.<br>
+        • I-check kung port 8080 ang nasa browser address.
       </p>
 
     </div>
@@ -1010,7 +985,7 @@ CTRL + X</pre>
         • Tingnan kung tama ang MP3 filename.<br>
         • Siguraduhing nasa files folder ang audio.<br>
         • I-check ang audio link sa HTML.<br>
-        • Subukan ang ibang compatible browser.
+        • Subukan sa ibang compatible browser.
       </p>
 
     </div>
@@ -1021,9 +996,8 @@ CTRL + X</pre>
 
       <p>
         • I-check kung tama ang MP4 filename.<br>
-        • Tingnan kung suportado ng browser ang video codec.<br>
-        • Maaaring mas compatible ang MP4 na may H.264 video
-        at AAC audio, pero hindi ito garantiya sa lumang browser.
+        • Tingnan kung supported ng browser ang video codec.<br>
+        • Mas compatible sa maraming browser ang MP4 na may H.264 video at AAC audio, pero hindi ito guaranteed sa lumang browser.
       </p>
 
     </div>
@@ -1033,8 +1007,7 @@ CTRL + X</pre>
       <h3>Server Stopped</h3>
 
       <p>
-        Kapag naisara ang Termux o natigil ang Python server,
-        kailangan itong patakbuhin ulit.
+        Kapag naisara ang Termux o natigil ang Python server, patakbuhin ulit ang command na ito.
       </p>
 
       <pre>cd ~/wifihub && python -m http.server 8080</pre>
@@ -1053,7 +1026,7 @@ CTRL + X</pre>
     </div>
 
     <p class="intro">
-      Naka-host na sa Android phone ang sarili mong media hub gamit ang Termux at Python, at mabubuksan sa ibang device sa parehong Wi-Fi.
+      Android phone ang host, Termux at Python ang nagpapatakbo ng server, at Wi-Fi ang daan para ma-access ang files gamit ang ibang device sa bahay.
     </p>
 
     <div class="card-grid">
@@ -1061,7 +1034,7 @@ CTRL + X</pre>
       <div class="card">
         <h3>LOCAL WEBSITE</h3>
         <p>
-          Sariling website na naka-host sa Android device.
+          Website na naka-host mismo sa Android phone.
         </p>
         <div class="status">READY</div>
       </div>
@@ -1069,7 +1042,7 @@ CTRL + X</pre>
       <div class="card">
         <h3>MEDIA ACCESS</h3>
         <p>
-          Access sa supported music, videos at documents.
+          Pwedeng buksan ang supported music, videos, at documents sa local network.
         </p>
         <div class="status">LOCAL NETWORK</div>
       </div>
@@ -1078,7 +1051,7 @@ CTRL + X</pre>
 
     <div class="note">
       <strong>PROJECT BY DISKARTE TECH PH</strong><br>
-      Praktikal na setup gamit ang mga lumang device na nasa bahay lang.
+      Isang practical na home setup gamit ang lumang Android phone at existing Wi-Fi equipment.
     </div>
 
   </section>
