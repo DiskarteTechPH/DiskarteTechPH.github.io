@@ -1,10 +1,12 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="Audio DSP Optimization - ViPER4Android Anti-Karaoke configuration and audio processing documentation by DISKARTE TECH PH.">
+  <meta name="description" content="ViPER4Android DSP evolution from 2013 to 2026. Anti-Karaoke sub-bass masking, treble fatigue control, and budget 1DD earphone tuning by DISKARTE TECH PH.">
   <title>Audio DSP Optimization - DISKARTE TECH PH</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,9 +25,7 @@
       --soft: #F5F5F5;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -41,9 +41,7 @@
       transition: .2s ease;
     }
 
-    a:hover {
-      color: var(--text);
-    }
+    a:hover { color: var(--text); }
 
     /* SHARED HEADER */
 
@@ -76,13 +74,8 @@
       line-height: 1.2;
     }
 
-    .brand-dark {
-      color: #111111;
-    }
-
-    .brand-orange {
-      color: #FF4F00;
-    }
+    .brand-dark { color: #111111; }
+    .brand-orange { color: #FF4F00; }
 
     .header-links {
       display: flex;
@@ -98,9 +91,7 @@
       transition: color .2s ease;
     }
 
-    .header-links a:hover {
-      color: #FF4F00;
-    }
+    .header-links a:hover { color: #FF4F00; }
 
     /* MAIN CONTENT */
 
@@ -124,9 +115,7 @@
       color: var(--text);
     }
 
-    h1 span {
-      color: var(--text);
-    }
+    h1 span { color: var(--text); }
 
     h2 {
       font-size: 25px;
@@ -136,13 +125,8 @@
       color: var(--text);
     }
 
-    h3 {
-      color: var(--text);
-    }
-
-    p {
-      color: var(--muted);
-    }
+    h3 { color: var(--text); }
+    p { color: var(--muted); }
 
     .hero {
       border-bottom: 1px solid var(--line);
@@ -200,9 +184,7 @@
       padding-left: 10px;
     }
 
-    .card p:last-child {
-      margin-bottom: 0;
-    }
+    .card p:last-child { margin-bottom: 0; }
 
     .callout {
       border-left: 3px solid var(--accent);
@@ -218,9 +200,7 @@
       letter-spacing: 1px;
     }
 
-    .callout p {
-      margin-bottom: 0;
-    }
+    .callout p { margin-bottom: 0; }
 
     .code {
       background: var(--soft);
@@ -247,9 +227,7 @@
       border-bottom: 1px solid var(--line-soft);
     }
 
-    .setting-row:last-child {
-      border-bottom: 0;
-    }
+    .setting-row:last-child { border-bottom: 0; }
 
     .setting-name {
       color: var(--text);
@@ -271,9 +249,7 @@
       white-space: nowrap;
     }
 
-    .status.off {
-      color: #777777;
-    }
+    .status.off { color: #777777; }
 
     .eq-table {
       width: 100%;
@@ -296,9 +272,7 @@
       font-weight: 500;
     }
 
-    .eq-table td {
-      color: var(--muted);
-    }
+    .eq-table td { color: var(--muted); }
 
     .note {
       color: var(--muted);
@@ -373,21 +347,13 @@
     /* RESPONSIVE */
 
     @media (max-width: 650px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
 
-      .container {
-        padding: 22px 16px;
-      }
+      .container { padding: 22px 16px; }
 
-      h1 {
-        letter-spacing: -1.5px;
-      }
+      h1 { letter-spacing: -1.5px; }
 
-      h2 {
-        font-size: 22px;
-      }
+      h2 { font-size: 22px; }
 
       .header-inner {
         min-height: 64px;
@@ -400,13 +366,9 @@
         gap: 3px;
       }
 
-      .header-links {
-        gap: 14px;
-      }
+      .header-links { gap: 14px; }
 
-      .header-links a {
-        font-size: 11px;
-      }
+      .header-links a { font-size: 11px; }
 
       .footer-inner {
         flex-direction: column;
@@ -415,31 +377,21 @@
         gap: 12px;
       }
 
-      .footer-note {
-        text-align: left;
-      }
+      .footer-note { text-align: left; }
 
       .setting-row {
         gap: 10px;
         padding: 13px 12px;
       }
 
-      .setting-name {
-        font-size: 13px;
-      }
+      .setting-name { font-size: 13px; }
 
-      .setting-detail {
-        font-size: 10px;
-      }
+      .setting-detail { font-size: 10px; }
 
-      .eq-table {
-        font-size: 10px;
-      }
+      .eq-table { font-size: 10px; }
 
       .eq-table th,
-      .eq-table td {
-        padding: 8px 4px;
-      }
+      .eq-table td { padding: 8px 4px; }
     }
   </style>
 </head>
@@ -481,25 +433,29 @@
       </h1>
 
       <p>
-        An audio processing experiment focused on ViPER4Android FX,
-        stereo vocal reduction, frequency shaping, and sound
-        enhancement through a customized DSP configuration.
+        Documentation of a 13-year ViPER4Android DSP evolution
+        (2013–2026), focused on sub-bass acoustic masking for loud
+        neighborhood karaoke and external noise, treble fatigue
+        reduction, and tuning ultra-budget 1DD earphones.
       </p>
 
       <div class="tags">
         <span class="tag">AUDIO DSP</span>
         <span class="tag">VIPER4ANDROID FX</span>
+        <span class="tag">2013–2026</span>
         <span class="tag">ANTI-KARAOKE</span>
-        <span class="tag">FIR EQUALIZER</span>
-        <span class="tag">AUDIO EXPERIMENT</span>
+        <span class="tag">SUB-BASS MASKING</span>
+        <span class="tag">BUDGET 1DD IEM</span>
       </div>
 
       <div class="callout">
         <strong>PROJECT 008</strong>
         <p>
-          ViPER4Android Anti-Karaoke is an experimental audio
-          configuration exploring vocal reduction and playback
-          processing using available DSP modules.
+          A long-term ViPER4Android DSP documentation project.
+          It records the transition from classic V4A v2.3/v2.5
+          configurations to a modern anti-karaoke profile designed
+          for brighter DSP drivers and budget single dynamic-driver
+          earphones.
         </p>
       </div>
 
@@ -517,25 +473,33 @@
       <h2>01 / PROJECT OVERVIEW</h2>
 
       <p>
-        This project documents an audio processing setup using
-        ViPER4Android FX. The configuration combines selected
-        DSP modules to explore a different listening experience
-        through frequency adjustment, stereo processing,
-        bass enhancement, and clarity control.
+        This project documents the evolution of ViPER4Android DSP
+        configurations from 2013 to 2026. It covers changes in
+        processing engines, frequency response, bass behavior,
+        treble control, and the use of low-cost single dynamic-driver
+        earphones.
       </p>
 
       <p>
-        The Anti-Karaoke concept focuses on reducing the prominence
-        of centered vocals in stereo recordings while retaining
-        as much of the surrounding instrumental sound as possible.
+        Sections 03–09 document the <strong>2013 Legacy Setup</strong>.
+        These settings were tuned around the warmer sound character
+        of classic ViPER4Android v2.3 and v2.5 engines.
+      </p>
+
+      <p>
+        Sections 10–11 document the <strong>2026 Modern Anti-Karaoke
+        Setup</strong>. This newer profile is re-tuned for brighter
+        modern V4A drivers and budget 1DD earphones, with stronger
+        sub-bass emphasis and reduced upper-frequency output.
       </p>
 
       <div class="callout">
         <strong>CORE IDEA</strong>
         <p>
-          Experiment with stereo processing and frequency shaping
-          to create a playback profile that places greater emphasis
-          on instrumental elements.
+          Use low-frequency acoustic masking to make external noise
+          less prominent, while controlling sharp treble peaks that
+          can cause listening fatigue. The objective is not complete
+          noise cancellation or vocal removal.
         </p>
       </div>
 
@@ -603,6 +567,8 @@
     </section>
 
 
+    <!-- 2013 LEGACY SETUP -->
+
     <!-- MASTER LIMITER -->
 
     <section id="configuration">
@@ -610,9 +576,10 @@
       <h2>03 / MASTER LIMITER CONFIGURATION</h2>
 
       <p>
-        The master limiter is enabled in the documented setup.
-        Output gain and stereo pan remain at their neutral positions,
-        while the threshold is set below the maximum output level.
+        The 2013 Legacy Setup uses the master limiter to control
+        output peaks. Output gain and stereo pan remain at their
+        neutral positions, while the threshold is set below the
+        maximum output level.
       </p>
 
       <div class="settings-list">
@@ -665,7 +632,7 @@
 
       <p>
         Spectrum extension is enabled with a low strength setting
-        in the documented configuration.
+        in the documented 2013 Legacy Setup.
       </p>
 
       <div class="settings-list">
@@ -692,9 +659,9 @@
       <h2>05 / FIR EQUALIZER</h2>
 
       <p>
-        The FIR equalizer uses a ten-band frequency layout.
-        The values below document the curve shown in the
-        configuration screenshots.
+        The legacy FIR equalizer uses a ten-band frequency layout.
+        The values below document the older curve used with the
+        classic ViPER4Android processing engines.
       </p>
 
       <div class="settings-list">
@@ -741,9 +708,9 @@
       </table>
 
       <p class="note">
-        Equalizer values are transcribed from the supplied
-        screenshots and may need adjustment depending on
-        the device, headphones, and source recording.
+        Legacy equalizer values are retained as historical
+        configuration documentation. They are not the values
+        used in the 2026 Modern Anti-Karaoke Setup.
       </p>
 
     </section>
@@ -757,7 +724,7 @@
 
       <p>
         The Convolver module is enabled and uses a selected
-        impulse response as part of the audio processing chain.
+        impulse response as part of the legacy audio processing chain.
       </p>
 
       <div class="settings-list">
@@ -789,8 +756,9 @@
       <h2>07 / DYNAMIC SYSTEM</h2>
 
       <p>
-        The Dynamic System module is enabled with a headphone-oriented
-        device profile and a moderate bass strength setting.
+        The legacy Dynamic System module is enabled with a
+        headphone-oriented device profile and a moderate
+        bass strength setting.
       </p>
 
       <div class="settings-list">
@@ -823,7 +791,7 @@
 
       <p>
         ViPER Bass is enabled using Natural Bass mode.
-        The documented settings use a 60 Hz bass frequency
+        The legacy settings use a 60 Hz bass frequency
         and a 3.5 dB gain value.
       </p>
 
@@ -862,7 +830,8 @@
 
       <p>
         ViPER Clarity is enabled with Natural mode and
-        a documented gain setting of 3.5 dB.
+        a documented gain setting of 3.5 dB in the
+        2013 Legacy Setup.
       </p>
 
       <div class="settings-list">
@@ -887,36 +856,271 @@
     </section>
 
 
-    <!-- ANTI-KARAOKE -->
+    <!-- TESTED BUDGET HARDWARE -->
 
     <section>
 
-      <h2>10 / ANTI-KARAOKE EXPERIMENT</h2>
+      <h2>10 / TESTED BUDGET HARDWARE</h2>
 
       <p>
-        The Anti-Karaoke concept explores reducing centered
-        vocal content in stereo music. Some recordings place
-        lead vocals near the center of the stereo image, while
-        other instruments and effects occupy different stereo
-        positions.
+        The following earphones were used as test hardware
+        during the modern DSP tuning process. All three use
+        a single dynamic-driver configuration.
+      </p>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">QKZ AK6 Pro</span>
+          <span class="setting-detail">1DD Detachable Dynamic IEM</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">QKZ CK5</span>
+          <span class="setting-detail">1DD Moving Coil In-Ear Monitor</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">QKZ AK6-X</span>
+          <span class="setting-detail">1DD Dynamic Earbuds</span>
+        </div>
+
+      </div>
+
+      <div class="callout">
+        <strong>HARDWARE OBSERVATION</strong>
+        <p>
+          These budget 1DD earphones can exhibit pronounced
+          V-shaped frequency responses, including sharp treble
+          peaks out of the box. The modern DSP profile is designed
+          to reduce excessive upper-frequency emphasis while
+          increasing sub-bass output.
+        </p>
+      </div>
+
+      <p class="note">
+        Results vary between models, individual units, ear tips,
+        fit, source material, and listening volume.
+      </p>
+
+    </section>
+
+
+    <!-- 2026 MODERN SETUP -->
+
+    <section>
+
+      <h2>11 / 2026 MODERN SETUP (ANTI-KARAOKE BASS TUNING)</h2>
+
+      <p>
+        The 2026 Modern Anti-Karaoke Setup uses low-frequency
+        acoustic masking. In this context, Anti-Karaoke means
+        using controlled sub-bass output to make external noise,
+        including loud neighborhood karaoke, less prominent
+        during playback.
       </p>
 
       <p>
-        Stereo vocal-reduction methods may use differences
-        between left and right channels to reduce some
-        center-panned material. The result depends heavily
-        on the original mix and mastering.
+        The tuning prioritizes sub-bass rather than excessive
+        treble output. Upper-frequency reduction is used to
+        control sharp peaks and reduce treble fatigue on
+        budget 1DD earphones.
       </p>
 
       <div class="callout">
-        <strong>IMPORTANT LIMITATION</strong>
+        <strong>ANTI-KARAOKE / ACOUSTIC MASKING</strong>
         <p>
-          Anti-Karaoke processing does not guarantee complete
-          vocal removal. Centered instruments, bass, and other
-          shared stereo information can also be affected.
-          Results vary from track to track.
+          Low-frequency acoustic masking can make some external
+          sounds less noticeable, but it is not active noise
+          cancellation and does not block all environmental noise.
+          It should not require painful treble levels or unsafe
+          playback volume to be effective.
         </p>
       </div>
+
+      <h3>Master Limiter</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Master Limiter</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Output gain</span>
+          <span class="setting-detail">0.0 dB</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Output pan</span>
+          <span class="setting-detail">50:50</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Threshold limit</span>
+          <span class="setting-detail">-1.0 dB</span>
+        </div>
+
+      </div>
+
+      <h3>LUFS Targeting</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">LUFS Targeting</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Target</span>
+          <span class="setting-detail">-11 LUFS</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Max gain</span>
+          <span class="setting-detail">8.0 dB</span>
+        </div>
+
+      </div>
+
+      <h3>Playback Gain Control</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">Playback Gain Control</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+      </div>
+
+      <h3>ViPER-DDC</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER-DDC</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Device profile</span>
+          <span class="setting-detail">Sony MDR-XB700</span>
+        </div>
+
+      </div>
+
+      <h3>ViPER Bass</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER Bass</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass mode</span>
+          <span class="setting-detail">Pure Bass+</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass frequency</span>
+          <span class="setting-detail">60 Hz</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Bass gain</span>
+          <span class="setting-detail">8.0 dB</span>
+        </div>
+
+      </div>
+
+      <h3>FIR Equalizer</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">FIR Equalizer</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+      </div>
+
+      <table class="eq-table">
+        <thead>
+          <tr>
+            <th>Frequency</th>
+            <th>31</th>
+            <th>63</th>
+            <th>125</th>
+            <th>250</th>
+            <th>500</th>
+            <th>1k</th>
+            <th>2k</th>
+            <th>4k</th>
+            <th>8k</th>
+            <th>16k</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Gain (dB)</th>
+            <td>+6.0</td>
+            <td>+5.5</td>
+            <td>+4.0</td>
+            <td>+2.5</td>
+            <td>0.0</td>
+            <td>-3.0</td>
+            <td>-6.0</td>
+            <td>-8.0</td>
+            <td>-8.0</td>
+            <td>-6.0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Additional Processing Modules</h3>
+
+      <div class="settings-list">
+
+        <div class="setting-row">
+          <span class="setting-name">ViPER Clarity</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Spectrum Extension</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Dynamic System</span>
+          <span class="status off">DISABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Auditory System Protection</span>
+          <span class="status">ENABLED</span>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">Protection mode</span>
+          <span class="setting-detail">Extreme</span>
+        </div>
+
+      </div>
+
+      <p class="note">
+        The listed values document the selected configuration.
+        Actual output depends on the ViPER4Android driver,
+        device audio path, earphone response, and source material.
+        The EQ and bass boost can increase output demand, so
+        playback should remain at a comfortable listening level.
+      </p>
 
     </section>
 
@@ -925,7 +1129,7 @@
 
     <section>
 
-      <h2>11 / ADDITIONAL DSP MODULES</h2>
+      <h2>12 / ADDITIONAL DSP MODULES</h2>
 
       <div class="settings-list">
 
@@ -966,6 +1170,12 @@
 
       </div>
 
+      <p class="note">
+        This list records the additional modules in the
+        documented legacy configuration. The 2026 setup
+        protection setting is listed separately in Section 11.
+      </p>
+
     </section>
 
 
@@ -973,7 +1183,7 @@
 
     <section>
 
-      <h2>12 / PROJECT DOCUMENTATION</h2>
+      <h2>13 / PROJECT DOCUMENTATION</h2>
 
       <div class="card">
 
@@ -981,29 +1191,35 @@
 
         <p>
           The selected ViPER4Android FX modules and their
-          settings are documented as part of the audio
-          optimization experiment.
+          settings are documented as part of the 2013–2026
+          audio optimization project.
         </p>
 
         <h3>Frequency Adjustment</h3>
 
         <p>
-          The FIR equalizer provides a frequency curve
-          intended to shape the overall playback character.
+          The FIR equalizer provides frequency curves for
+          different hardware and processing generations.
+          The legacy and modern settings are documented
+          separately.
         </p>
 
-        <h3>Stereo Processing</h3>
+        <h3>Acoustic Masking / Sub-Bass Isolation</h3>
 
         <p>
-          The Anti-Karaoke concept explores stereo-channel
-          differences to reduce some centered vocal content.
+          The modern Anti-Karaoke concept uses controlled
+          low-frequency output to make some external noise
+          less prominent during playback. Sub-bass emphasis
+          is paired with upper-frequency reduction to avoid
+          relying on excessive treble.
         </p>
 
         <h3>Listening Evaluation</h3>
 
         <p>
           Final results depend on the source audio, playback
-          device, headphones, and individual listening conditions.
+          device, DSP driver, earphone response, fit, and
+          individual listening conditions.
         </p>
 
       </div>
@@ -1013,7 +1229,9 @@
         <p>
           Start at a comfortable, low playback level when
           testing DSP changes. Recheck output gain and limiter
-          behavior after changing equalizer or enhancement settings.
+          behavior after changing equalizer or enhancement
+          settings. Bass masking is not a substitute for
+          hearing protection or a quieter environment.
         </p>
       </div>
 
@@ -1027,6 +1245,7 @@
     </p>
 
   </main>
+
 
   <!-- SHARED SITE FOOTER -->
 
