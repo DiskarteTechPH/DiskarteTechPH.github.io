@@ -331,7 +331,7 @@
       white-space: nowrap;
     }
 
-    .footer-note {
+    .footer-copyright {
       color: #555555;
       font-family: 'DM Mono', monospace;
       font-size: 9px;
@@ -339,7 +339,6 @@
       letter-spacing: .055em;
       line-height: 1.9;
       text-align: right;
-      text-transform: uppercase;
     }
 
     /* RESPONSIVE */
@@ -375,7 +374,7 @@
         gap: 12px;
       }
 
-      .footer-note { text-align: left; }
+      .footer-copyright { text-align: left; }
 
       .setting-row {
         gap: 10px;
@@ -431,10 +430,9 @@
       </h1>
 
       <p>
-        Documentation of a 13-year ViPER4Android DSP evolution
-        (2013–2026), focused on sub-bass acoustic masking for loud
-        neighborhood karaoke and external noise, treble fatigue
-        reduction, and tuning ultra-budget 1DD earphones.
+        ViPER4Android FX settings I've used from 2013 to 2026—from
+        classic v2.3/v2.5 presets to a heavy sub-bass profile built
+        to drown out loud neighborhood karaoke on cheap 1DD earphones.
       </p>
 
       <div class="tags">
@@ -444,17 +442,6 @@
         <span class="tag">ANTI-KARAOKE</span>
         <span class="tag">SUB-BASS MASKING</span>
         <span class="tag">BUDGET 1DD IEM</span>
-      </div>
-
-      <div class="callout">
-        <strong>PROJECT 008</strong>
-        <p>
-          A long-term ViPER4Android DSP documentation project.
-          It records the transition from classic V4A v2.3/v2.5
-          configurations to a modern anti-karaoke profile designed
-          for brighter DSP drivers and budget single dynamic-driver
-          earphones.
-        </p>
       </div>
 
       <div class="caption">
@@ -471,35 +458,8 @@
       <h2>01 / PROJECT OVERVIEW</h2>
 
       <p>
-        This project documents the evolution of ViPER4Android DSP
-        configurations from 2013 to 2026. It covers changes in
-        processing engines, frequency response, bass behavior,
-        treble control, and the use of low-cost single dynamic-driver
-        earphones.
+        Sections 03–09 cover my 2013–era preset for older V4A v2.3/v2.5 builds. Section 11 covers the 2026 preset tuned for brighter drivers and budget QKZ earphones.
       </p>
-
-      <p>
-        Sections 03–09 document the <strong>2013 Legacy Setup</strong>.
-        These settings were tuned around the warmer sound character
-        of classic ViPER4Android v2.3 and v2.5 engines.
-      </p>
-
-      <p>
-        Sections 10–11 document the <strong>2026 Modern Anti-Karaoke
-        Setup</strong>. This newer profile is re-tuned for brighter
-        modern V4A drivers and budget 1DD earphones, with stronger
-        sub-bass emphasis and reduced upper-frequency output.
-      </p>
-
-      <div class="callout">
-        <strong>CORE IDEA</strong>
-        <p>
-          Use low-frequency acoustic masking to make external noise
-          less prominent, while controlling sharp treble peaks that
-          can cause listening fatigue. The objective is not complete
-          noise cancellation or vocal removal.
-        </p>
-      </div>
 
     </section>
 
@@ -515,48 +475,42 @@
         <div class="card">
           <h3>Master Limiter</h3>
           <p>
-            Controls output peaks and helps keep the processed
-            signal within the selected output threshold.
+            Caps output peaks so heavy bass boosts don't clip.
           </p>
         </div>
 
         <div class="card">
           <h3>Spectrum Extension</h3>
           <p>
-            Adds a spectrum-processing stage with an adjustable
-            strength setting.
+            Brings back high-frequency detail on compressed MP3s.
           </p>
         </div>
 
         <div class="card">
           <h3>FIR Equalizer</h3>
           <p>
-            Provides frequency-specific adjustment across
-            multiple audio bands.
+            10-band EQ for shaping bass, mids, and treble.
           </p>
         </div>
 
         <div class="card">
           <h3>Convolver</h3>
           <p>
-            Uses an impulse response to apply a selected
-            acoustic processing character to playback.
+            Loads an impulse response file for room or surround coloring.
           </p>
         </div>
 
         <div class="card">
           <h3>Dynamic System</h3>
           <p>
-            Provides a device-oriented dynamic processing
-            profile with adjustable bass strength.
+            Adds extra bass punch based on headphone type.
           </p>
         </div>
 
         <div class="card">
           <h3>ViPER Clarity</h3>
           <p>
-            Adds a separate clarity-processing stage with
-            a selectable mode and gain setting.
+            Sharpens vocals and upper-mid detail.
           </p>
         </div>
 
@@ -572,13 +526,6 @@
     <section id="configuration">
 
       <h2>03 / MASTER LIMITER CONFIGURATION</h2>
-
-      <p>
-        The 2013 Legacy Setup uses the master limiter to control
-        output peaks. Output gain and stereo pan remain at their
-        neutral positions, while the threshold is set below the
-        maximum output level.
-      </p>
 
       <div class="settings-list">
 
@@ -627,11 +574,6 @@
     <section>
 
       <h2>04 / SPECTRUM EXTENSION</h2>
-
-      <p>
-        Spectrum extension is enabled with a low strength setting
-        in the documented 2013 Legacy Setup.
-      </p>
 
       <div class="settings-list">
 
@@ -720,11 +662,6 @@
 
       <h2>06 / CONVOLVER CONFIGURATION</h2>
 
-      <p>
-        The Convolver module is enabled and uses a selected
-        impulse response as part of the legacy audio processing chain.
-      </p>
-
       <div class="settings-list">
 
         <div class="setting-row">
@@ -753,12 +690,6 @@
 
       <h2>07 / DYNAMIC SYSTEM</h2>
 
-      <p>
-        The legacy Dynamic System module is enabled with a
-        headphone-oriented device profile and a moderate
-        bass strength setting.
-      </p>
-
       <div class="settings-list">
 
         <div class="setting-row">
@@ -786,12 +717,6 @@
     <section>
 
       <h2>08 / VIPER BASS</h2>
-
-      <p>
-        ViPER Bass is enabled using Natural Bass mode.
-        The legacy settings use a 60 Hz bass frequency
-        and a 3.5 dB gain value.
-      </p>
 
       <div class="settings-list">
 
@@ -825,12 +750,6 @@
     <section>
 
       <h2>09 / VIPER CLARITY</h2>
-
-      <p>
-        ViPER Clarity is enabled with Natural mode and
-        a documented gain setting of 3.5 dB in the
-        2013 Legacy Setup.
-      </p>
 
       <div class="settings-list">
 
@@ -888,11 +807,7 @@
       <div class="callout">
         <strong>HARDWARE OBSERVATION</strong>
         <p>
-          These budget 1DD earphones can exhibit pronounced
-          V-shaped frequency responses, including sharp treble
-          peaks out of the box. The modern DSP profile is designed
-          to reduce excessive upper-frequency emphasis while
-          increasing sub-bass output.
+          Cheap QKZ single-driver earphones tend to have sharp treble out of the box, so the 2026 curve pulls the highs down and pushes sub-bass up. Fit and ear tips change the result a lot.
         </p>
       </div>
 
@@ -928,11 +843,7 @@
       <div class="callout">
         <strong>ANTI-KARAOKE / ACOUSTIC MASKING</strong>
         <p>
-          Low-frequency acoustic masking can make some external
-          sounds less noticeable, but it is not active noise
-          cancellation and does not block all environmental noise.
-          It should not require painful treble levels or unsafe
-          playback volume to be effective.
+          Heavy sub-bass helps cover loud karaoke next door, though it isn't real ANC. Keep volume reasonable since the +8 dB bass boost pushes output hard.
         </p>
       </div>
 
@@ -1112,14 +1023,6 @@
 
       </div>
 
-      <p class="note">
-        The listed values document the selected configuration.
-        Actual output depends on the ViPER4Android driver,
-        device audio path, earphone response, and source material.
-        The EQ and bass boost can increase output demand, so
-        playback should remain at a comfortable listening level.
-      </p>
-
     </section>
 
 
@@ -1177,65 +1080,6 @@
     </section>
 
 
-    <!-- DOCUMENTATION -->
-
-    <section>
-
-      <h2>13 / PROJECT DOCUMENTATION</h2>
-
-      <div class="card">
-
-        <h3>DSP Configuration</h3>
-
-        <p>
-          The selected ViPER4Android FX modules and their
-          settings are documented as part of the 2013–2026
-          audio optimization project.
-        </p>
-
-        <h3>Frequency Adjustment</h3>
-
-        <p>
-          The FIR equalizer provides frequency curves for
-          different hardware and processing generations.
-          The legacy and modern settings are documented
-          separately.
-        </p>
-
-        <h3>Acoustic Masking / Sub-Bass Isolation</h3>
-
-        <p>
-          The modern Anti-Karaoke concept uses controlled
-          low-frequency output to make some external noise
-          less prominent during playback. Sub-bass emphasis
-          is paired with upper-frequency reduction to avoid
-          relying on excessive treble.
-        </p>
-
-        <h3>Listening Evaluation</h3>
-
-        <p>
-          Final results depend on the source audio, playback
-          device, DSP driver, earphone response, fit, and
-          individual listening conditions.
-        </p>
-
-      </div>
-
-      <div class="callout">
-        <strong>LISTENING NOTE</strong>
-        <p>
-          Start at a comfortable, low playback level when
-          testing DSP changes. Recheck output gain and limiter
-          behavior after changing equalizer or enhancement
-          settings. Bass masking is not a substitute for
-          hearing protection or a quieter environment.
-        </p>
-      </div>
-
-    </section>
-
-
     <!-- BACK TO HOME -->
 
     <p style="margin-top:30px; text-align:center;">
@@ -1255,8 +1099,7 @@
         <span class="brand-orange">TECH PH</span>
       </div>
 
-      <div class="footer-note">
-        INDEPENDENT DEVELOPMENT · AUDIO DSP EXPERIMENTS<br>
+      <div class="footer-copyright">
         © 2026 DISKARTE TECH PH
       </div>
 
