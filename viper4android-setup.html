@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FFFFFF">
-  <meta name="description" content="ViPER4Android DSP evolution from 2013 to 2026. Anti-Karaoke sub-bass masking, treble fatigue control, and budget 1DD earphone tuning by DISKARTE TECH PH.">
-  <title>Audio DSP Optimization - DISKARTE TECH PH</title>
+  <meta name="description" content="Root-required ViPER4Android FX preset carried over from v2.3 to v2.7—tuned for cleaner bass, clearer vocals, and better detail on budget earphones by DISKARTE TECH PH.">
+  <title>ViPER4Android Setup - DISKARTE TECH PH</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,27 +425,24 @@
       </div>
 
       <h1>
-        AUDIO DSP<br>
-        <span>OPTIMIZATION.</span>
+        VIPER4ANDROID<br>
+        <span>SETUP.</span>
       </h1>
 
       <p>
-        ViPER4Android FX settings I've used from 2013 to 2026—from
-        classic v2.3/v2.5 presets to a heavy sub-bass profile built
-        to drown out loud neighborhood karaoke on cheap 1DD earphones.
+        Root-required ViPER4Android FX settings I've carried over from v2.3 to v2.7—tuned for cleaner bass, clearer vocals, and better detail on budget earphones.
       </p>
 
       <div class="tags">
-        <span class="tag">AUDIO DSP</span>
+        <span class="tag">ROOT REQUIRED</span>
         <span class="tag">VIPER4ANDROID FX</span>
-        <span class="tag">2013–2026</span>
-        <span class="tag">ANTI-KARAOKE</span>
-        <span class="tag">SUB-BASS MASKING</span>
+        <span class="tag">V2.3 – V2.7</span>
+        <span class="tag">AUDIO TUNING</span>
         <span class="tag">BUDGET 1DD IEM</span>
       </div>
 
       <div class="caption">
-        AUDIO DSP OPTIMIZATION / CONFIGURATION DOCUMENTATION
+        VIPER4ANDROID FX / PRESET DOCUMENTATION
       </div>
 
     </header>
@@ -458,59 +455,59 @@
       <h2>01 / PROJECT OVERVIEW</h2>
 
       <p>
-        Sections 03–09 cover my 2013-era preset for older V4A v2.3/v2.5 builds. Section 11 covers the 2026 preset tuned for brighter drivers and budget QKZ earphones.
+        You'll need root access—via Magisk, KernelSU, or SuperSU—to install the ViPER4Android audio driver on your phone. This is one unified preset I've carried over and tested across v2.3, v2.5, and v2.7 builds. Sections 03–09 list all the active modules I turn on, while Section 11 shows the extra toggles I leave disabled.
       </p>
 
     </section>
 
 
-    <!-- DSP FRAMEWORK -->
+    <!-- WHAT EACH FEATURE DOES -->
 
     <section>
 
-      <h2>02 / DSP PROCESSING FRAMEWORK</h2>
+      <h2>02 / WHAT EACH FEATURE DOES</h2>
 
       <div class="grid">
 
         <div class="card">
           <h3>Master Limiter</h3>
           <p>
-            Caps output peaks so heavy bass boosts don't clip.
+            Caps output peaks so bass boosts don't distort or clip.
           </p>
         </div>
 
         <div class="card">
           <h3>Spectrum Extension</h3>
           <p>
-            Brings back high-frequency detail on compressed MP3s.
+            Brings back lost high-frequency detail on compressed MP3s and streams.
           </p>
         </div>
 
         <div class="card">
           <h3>FIR Equalizer</h3>
           <p>
-            10-band EQ for shaping bass, mids, and treble.
+            10-band EQ for shaping the sub-bass, mids, and upper treble.
           </p>
         </div>
 
         <div class="card">
           <h3>Convolver</h3>
           <p>
-            Loads an impulse response file for room or surround coloring.
+            Loads an impulse response file for wider soundstage and surround coloring.
           </p>
         </div>
 
         <div class="card">
           <h3>Dynamic System</h3>
           <p>
-            Adds extra bass punch based on headphone type.
+            Adds extra low-end punch tailored to your earphone or headphone type.
           </p>
         </div>
 
         <div class="card">
           <h3>ViPER Clarity</h3>
           <p>
-            Sharpens vocals and upper-mid detail.
+            Sharpens vocals and upper-mid detail without making them harsh.
           </p>
         </div>
 
@@ -518,8 +515,6 @@
 
     </section>
 
-
-    <!-- 2013 LEGACY SETUP -->
 
     <!-- MASTER LIMITER -->
 
@@ -787,212 +782,20 @@
       </div>
 
       <div class="callout">
-        <strong>HARDWARE OBSERVATION</strong>
+        <strong>QKZ EARPHONE NOTES</strong>
         <p>
-          Cheap QKZ single-driver earphones tend to have sharp treble out of the box, so the 2026 curve pulls the highs down and pushes sub-bass up. Fit and ear tips change the result a lot.
+          Cheap QKZ 1DD earphones tend to have sharp treble out of the box, so this preset balances out the highs and adds clean sub-bass. Getting a proper ear tip seal also makes a big difference.
         </p>
       </div>
 
     </section>
 
 
-    <!-- 2026 MODERN SETUP -->
+    <!-- ADDITIONAL DSP MODULES -->
 
     <section>
 
-      <h2>11 / 2026 MODERN SETUP (ANTI-KARAOKE BASS TUNING)</h2>
-
-      <div class="callout">
-        <strong>ANTI-KARAOKE / ACOUSTIC MASKING</strong>
-        <p>
-          Heavy sub-bass helps cover loud karaoke next door, though it isn't real ANC. Keep volume reasonable since the +8 dB bass boost pushes output hard.
-        </p>
-      </div>
-
-      <h3>Master Limiter</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">Master Limiter</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Output gain</span>
-          <span class="setting-detail">0.0 dB</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Output pan</span>
-          <span class="setting-detail">50:50</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Threshold limit</span>
-          <span class="setting-detail">-1.0 dB</span>
-        </div>
-
-      </div>
-
-      <h3>LUFS Targeting</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">LUFS Targeting</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Target</span>
-          <span class="setting-detail">-11 LUFS</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Max gain</span>
-          <span class="setting-detail">8.0 dB</span>
-        </div>
-
-      </div>
-
-      <h3>Playback Gain Control</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">Playback Gain Control</span>
-          <span class="status off">DISABLED</span>
-        </div>
-
-      </div>
-
-      <h3>ViPER-DDC</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">ViPER-DDC</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Device profile</span>
-          <span class="setting-detail">Sony MDR-XB700</span>
-        </div>
-
-      </div>
-
-      <h3>ViPER Bass</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">ViPER Bass</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Bass mode</span>
-          <span class="setting-detail">Pure Bass+</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Bass frequency</span>
-          <span class="setting-detail">60 Hz</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Bass gain</span>
-          <span class="setting-detail">8.0 dB</span>
-        </div>
-
-      </div>
-
-      <h3>FIR Equalizer</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">FIR Equalizer</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-      </div>
-
-      <table class="eq-table">
-        <thead>
-          <tr>
-            <th>Frequency</th>
-            <th>31</th>
-            <th>63</th>
-            <th>125</th>
-            <th>250</th>
-            <th>500</th>
-            <th>1k</th>
-            <th>2k</th>
-            <th>4k</th>
-            <th>8k</th>
-            <th>16k</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          <tr>
-            <th>Gain (dB)</th>
-            <td>+6.0</td>
-            <td>+5.5</td>
-            <td>+4.0</td>
-            <td>+2.5</td>
-            <td>0.0</td>
-            <td>-3.0</td>
-            <td>-6.0</td>
-            <td>-8.0</td>
-            <td>-8.0</td>
-            <td>-6.0</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Additional Processing Modules</h3>
-
-      <div class="settings-list">
-
-        <div class="setting-row">
-          <span class="setting-name">ViPER Clarity</span>
-          <span class="status off">DISABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Spectrum Extension</span>
-          <span class="status off">DISABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Dynamic System</span>
-          <span class="status off">DISABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Auditory System Protection</span>
-          <span class="status">ENABLED</span>
-        </div>
-
-        <div class="setting-row">
-          <span class="setting-name">Protection mode</span>
-          <span class="setting-detail">Extreme</span>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- OTHER MODULES -->
-
-    <section>
-
-      <h2>12 / ADDITIONAL DSP MODULES</h2>
+      <h2>11 / ADDITIONAL DSP MODULES</h2>
 
       <div class="settings-list">
 
@@ -1034,8 +837,36 @@
       </div>
 
       <p class="note">
-        These are from the 2013 preset; the 2026 protection toggle is listed in Section 11.
+        I keep these extra modules switched off so the sound stays clean and natural.
       </p>
+
+    </section>
+
+
+    <!-- REFERENCES & DOWNLOADS -->
+
+    <section id="references">
+
+      <h2>12 / REFERENCES &amp; DOWNLOADS</h2>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>ViPER4Android FX Official Github</h3>
+          <p style="margin-top:12px;">
+            <a href="https://github.com/programminghoch10/ViPER4AndroidRepackaged/releases>XDA THREAD ↗</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>ViPER4Android FX</h3>
+          <p>
+            Updated Material Design UI and Magisk/KernelSU module builds for modern Android.
+          </p>
+          <p style="margin-top:12px;">
+            <a href="https://www.apkmirror.com/apk/team-dewitt/" target="_blank" rel="noopener noreferrer">XDA / GITHUB ↗</a>
+          </p>
+        </div>
 
     </section>
 
